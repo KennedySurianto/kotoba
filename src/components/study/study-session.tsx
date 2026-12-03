@@ -19,9 +19,17 @@ type JapaneseInputMode = "hiragana" | "katakana" | "kanji";
 function convertJapaneseInput(value: string, mode: JapaneseInputMode) {
   const hasPendingN = /n$/i.test(value) && !/nn$/i.test(value);
   const pendingN = hasPendingN ? value.slice(-1) : "";
-  const converted = toHiragana(hasPendingN ? value.slice(0, -1) : value, { IMEMode: "toHiragana" });
-  const script = mode === "katakana" ? toKatakana(converted) : converted;
-  return script + pendingN;
+  const input = hasPendingN ? value.slice(0, -1) : value;
+  // Rejoin with the Japanese long vowel mark after converting each segment.
+  const converted = input.split("-").map((part) => {
+    const kana = toHiragana(part, { IMEMode: "toHiragana", convertLongVowelMark: false });
+    return mode === "katakana" ? toKatakana(kana, { passRomaji: true }) : kana;
+  }).join("\u30fc");
+  return converted + pendingN;
+}
+
+function quizReading(value: string) {
+  return value.replace(/-/g, "\u30fc");
 }
 
 function createQuizRunId() {
@@ -29,7 +37,7 @@ function createQuizRunId() {
 }
 
 function matchesJapaneseVocabulary(value: string, item: StudyItem) {
-  const normalizedAnswer = normalizeReading(value);
+  const normalizedAnswer = normalizeReading(quizReading(value));
   return normalizedAnswer.length > 0 && [item.japanese, ...item.acceptedReadings].some((candidate) => normalizeReading(candidate) === normalizedAnswer);
 }
 
@@ -206,7 +214,6 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
   const [activeKanjiCandidate, setActiveKanjiCandidate] = useState(0);
   const [showRomaji, setShowRomaji] = useState(false);
   const [smartShuffle, setSmartShuffle] = useState(mode === "quiz");
-  const smartOriginalRemaining = useRef<StudyItem[] | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const composingRef = useRef(false);
   const router = useRouter();
@@ -222,9 +229,8 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
   const activeDirection = flashDirection === "mixed" ? ((index % 2 === 0) ? "primary" : (subject === "vocabulary" ? "reverse" : "meaning")) : flashDirection;
   const focusMode = mode !== "learn";
   const subjectPath = `/chapter/${chapterId}/${subject}`;
-  const quizSourceItems = useMemo(() => mode === "quiz" && subject === "vocabulary" ? expandVocabularyAlternatives(initialItems) : initialItems, [initialItems, mode, subject]);
   const kanjiSuggestions = useMemo(() => {
-    const query = normalizeReading(answerReadingOverride ?? answer);
+    const query = normalizeReading(quizReading(answerReadingOverride ?? answer));
     if (!kanjiPickerOpen || !query) return [];
     const matches = japaneseCandidates.flatMap((candidate) => candidate.readings
       .filter((reading) => normalizeReading(reading).startsWith(query))
@@ -236,27 +242,6 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
   useEffect(() => {
     recordStudyActivity({ chapterId, chapterTitle, subject, mode });
   }, [chapterId, chapterTitle, subject, mode]);
-
-  const toggleSmartShuffle = () => {
-    if (checked !== null) return;
-    const completed = items.slice(0, index);
-    if (!smartShuffle) {
-      const remaining = items.slice(index);
-      smartOriginalRemaining.current = remaining;
-      setItems([...completed, ...smartShuffleItems(remaining, progress)]);
-      setSmartShuffle(true);
-    } else {
-      const completedKeys = new Set(completed.map((item) => item.key));
-      const restore = (smartOriginalRemaining.current ?? items.slice(index)).filter((item) => !completedKeys.has(item.key));
-      setItems([...completed, ...restore]);
-      smartOriginalRemaining.current = null;
-      setSmartShuffle(false);
-    }
-    setAnswer(""); setAnswerReadingOverride(null); setKanjiPickerOpen(false); setActiveKanjiCandidate(0);
-    setMeaningAnswer("");
-    setFormalAnswer(false); setBeforeNounAnswer(false); setDistanceAnswer("");
-    setChecked(null);
-  };
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -280,14 +265,8 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
           setQuizSessionStatus("prompt");
         } else {
           if (savedSession) removeQuizSession(href);
-          setItems(smartShuffleItems(selectedItems, saved));
-          if (subject === "vocabulary") {
-            setQuizRunId(null);
-            setQuizSessionStatus("setup");
-          } else {
-            setQuizRunId(createQuizRunId());
-            setQuizSessionStatus("ready");
-          }
+          setItems(selectedItems);
+          setQuizSessionStatus("setup");
         }
       } else {
         setItems(selectedItems);
@@ -360,11 +339,13 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
 
   const emptyResults = () => ({ correct: 0, incorrect: 0, skipped: 0, mistakes: [] as StudyItem[], difficult: [] as StudyItem[] });
   const shuffle = () => { setItems((value) => [...value].sort(() => Math.random() - 0.5)); setIndex(0); setFinished(false); setResults(emptyResults()); setRevealed(false); setChecked(null); setAnswer(""); setAnswerReadingOverride(null); setKanjiPickerOpen(false); setActiveKanjiCandidate(0); setMeaningAnswer(""); setFormalAnswer(false); setBeforeNounAnswer(false); setDistanceAnswer(""); };
-  const restart = () => {
-    if (mode === "quiz") { setQuizRunId(createQuizRunId()); setQuizCountsAsSession(true); }
-    smartOriginalRemaining.current = smartShuffle ? quizSourceItems : null;
-    setItems(smartShuffle ? smartShuffleItems(quizSourceItems, progress) : quizSourceItems);
+  const prepareQuiz = (nextItems: StudyItem[], countsAsSession = true) => {
+    setItems(nextItems);
+    setQuizRunId(null);
+    setQuizCountsAsSession(countsAsSession);
+    setJapaneseInputMode("hiragana");
     setIndex(0); setFinished(false); setResults(emptyResults()); setChecked(null); setAnswer(""); setAnswerReadingOverride(null); setKanjiPickerOpen(false); setActiveKanjiCandidate(0); setMeaningAnswer(""); setFormalAnswer(false); setBeforeNounAnswer(false); setDistanceAnswer(""); setRevealed(false);
+    setQuizSessionStatus("setup");
   };
   const mark = (correct: boolean, difficult = false) => {
     const updated = recordAnswer(current.key, correct);
@@ -384,7 +365,7 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
       ? vocabularyDirection === "english-to-japanese"
         ? matchesJapaneseVocabulary(answer, current) || Boolean(answerReadingOverride && matchesReading(answerReadingOverride, current.acceptedReadings))
         : specialMeaningAnswer ? specialAnswerCorrect : matchesMeaning(answer, current.meanings, current.acceptedMeanings)
-      : matchesKanjiAnswer(answerReadingOverride ?? answer, meaningAnswer, current);
+      : matchesKanjiAnswer(quizReading(answerReadingOverride ?? answer), meaningAnswer, current);
     playUiSound(correct ? "correct" : "incorrect");
     setChecked(correct);
     setKanjiPickerOpen(false);
@@ -490,7 +471,6 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
     setJapaneseInputMode(subject === "kanji" && restoredInputMode === "kanji" ? "hiragana" : restoredInputMode);
     setAnswerReadingOverride(subject === "kanji" ? null : pendingQuizSession.answerReadingOverride ?? null);
     setKanjiPickerOpen(false);
-    smartOriginalRemaining.current = null;
     setFinished(false);
     setPendingQuizSession(null);
     setQuizSessionStatus("ready");
@@ -499,18 +479,10 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
     if (!quizBaseItems) return;
     const href = pendingQuizSession?.href ?? canonicalQuizHref(`${window.location.pathname}${window.location.search}`);
     removeQuizSession(href);
-    setItems(smartShuffleItems(quizBaseItems, progress));
-    setQuizRunId(subject === "vocabulary" ? null : createQuizRunId());
-    setQuizCountsAsSession(true);
-    setIndex(0);
-    setAnswer(""); setAnswerReadingOverride(null); setKanjiPickerOpen(false); setActiveKanjiCandidate(0); setMeaningAnswer(""); setFormalAnswer(false); setBeforeNounAnswer(false); setDistanceAnswer("");
-    setChecked(null); setResults(emptyResults()); setFinished(false); setSmartShuffle(true);
-    smartOriginalRemaining.current = null;
     setPendingQuizSession(null);
+    setSmartShuffle(true);
     setVocabularyDirection("japanese-to-english");
-    setJapaneseInputMode("hiragana");
-    setAnswerReadingOverride(null); setKanjiPickerOpen(false);
-    setQuizSessionStatus(subject === "vocabulary" ? "setup" : "ready");
+    prepareQuiz(quizBaseItems);
   };
   const confirmQuizExit = (event: ReactMouseEvent<HTMLAnchorElement>) => {
     if (mode !== "quiz") return;
@@ -521,12 +493,10 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
     removeQuizSession(canonicalQuizHref(`${window.location.pathname}${window.location.search}`));
     router.push(`/chapter/${chapterId}`);
   };
-  const startVocabularyQuiz = (direction: VocabularyQuizDirection) => {
-    setVocabularyDirection(direction);
-    setJapaneseInputMode("hiragana");
-    setAnswerReadingOverride(null); setKanjiPickerOpen(false);
+  const startQuiz = () => {
+    if (!items.length) return;
+    if (smartShuffle) setItems(smartShuffleItems(items, progress));
     setQuizRunId(createQuizRunId());
-    setQuizCountsAsSession(true);
     setQuizSessionStatus("ready");
   };
   const cancelQuitPrompt = (event: ReactMouseEvent<HTMLAnchorElement>) => {
@@ -544,16 +514,37 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
     <div className="study-topline"><Link href={subjectPath} className="study-exit" onClick={confirmQuizExit}><ArrowLeft size={15} /><span>{chapterTitle} <i>/</i> {subject}</span></Link><span className="study-mode-label">QUIZ IN PROGRESS<b> · </b> {chapterId}</span><span className="study-mode-right">{focusMode && <span>FOCUS MODE</span>}<Link href={`/chapter/${chapterId}`} onClick={confirmQuizExit}>EXIT <span>×</span></Link></span></div>
     <section className="quiz-resume-prompt" aria-labelledby="quiz-resume-title"><p className="eyebrow"><span className="eyebrow-line" />SAVED IN THIS BROWSER</p><h1 id="quiz-resume-title">Continue your quiz?</h1><p>You were on question {Math.min(pendingQuizSession.index + 1, pendingQuizSession.itemKeys.length)} of {pendingQuizSession.itemKeys.length}. Your answers and quiz order are saved.</p><div><button type="button" className="button button-dark" onClick={continueSavedQuiz}>Continue quiz <ArrowRight size={15} /></button><button type="button" className="quiz-start-over" onClick={restartSavedQuiz}>Start over <RotateCcw size={14} /></button></div></section>
   </main>;
-  if (mode === "quiz" && quizSessionStatus === "setup" && vocabularyQuiz && items.length > 0) return <main className={`study-shell ${focusMode ? "focus-mode" : ""}`}>
-    <div className="study-topline"><Link href={subjectPath} className="study-exit" onClick={confirmQuizExit}><ArrowLeft size={15} /><span>{chapterTitle} <i>/</i> {subject}</span></Link><span className="study-mode-label">VOCABULARY QUIZ<b> · </b> {chapterId}</span><span className="study-mode-right">{focusMode && <span>FOCUS MODE</span>}<Link href={`/chapter/${chapterId}`} onClick={confirmQuizExit}>EXIT <span>×</span></Link></span></div>
-    <section className="quiz-resume-prompt" aria-labelledby="quiz-direction-title"><p className="eyebrow"><span className="eyebrow-line" />CHOOSE YOUR RECALL DIRECTION</p><h1 id="quiz-direction-title">Which side first?</h1><p>Choose what you want to recall from each vocabulary prompt.</p><div className="quiz-direction-options"><button type="button" className="quiz-direction-choice" onClick={() => startVocabularyQuiz("japanese-to-english")}><span><strong>Japanese → English</strong><small>See the Japanese word; enter its meaning.</small></span><ArrowRight size={15} /></button><button type="button" className="quiz-direction-choice" onClick={() => startVocabularyQuiz("english-to-japanese")}><span><strong>English → Japanese</strong><small>See the meaning; enter the Japanese word.</small></span><ArrowRight size={15} /></button></div></section>
+  if (mode === "quiz" && quizSessionStatus === "setup" && items.length > 0) return <main className={`study-shell ${focusMode ? "focus-mode" : ""}`}>
+    <div className="study-topline"><Link href={subjectPath} className="study-exit" onClick={confirmQuizExit}><ArrowLeft size={15} /><span>{chapterTitle} <i>/</i> {subject}</span></Link><span className="study-mode-label">{vocabularyQuiz ? "VOCABULARY QUIZ" : "KANJI QUIZ"}<b> · </b> {chapterId}</span><span className="study-mode-right">{focusMode && <span>FOCUS MODE</span>}<Link href={`/chapter/${chapterId}`} onClick={confirmQuizExit}>EXIT <span>×</span></Link></span></div>
+    <section className="quiz-resume-prompt" aria-labelledby="quiz-setup-title">
+      <h1 id="quiz-setup-title">{vocabularyQuiz ? "Which side first?" : "Set up your kanji quiz"}</h1>
+      {vocabularyQuiz && <div className="quiz-direction-options" role="group" aria-label="Recall direction">
+        <button type="button" className="quiz-direction-choice" aria-pressed={vocabularyDirection === "japanese-to-english"} onClick={() => setVocabularyDirection("japanese-to-english")}>
+          <span><strong>Japanese &rarr; English</strong><small>See the Japanese word and enter its meaning.</small></span>
+          {vocabularyDirection === "japanese-to-english" && <Check size={15} aria-hidden="true" />}
+        </button>
+        <button type="button" className="quiz-direction-choice" aria-pressed={vocabularyDirection === "english-to-japanese"} onClick={() => setVocabularyDirection("english-to-japanese")}>
+          <span><strong>English &rarr; Japanese</strong><small>See the meaning and enter the Japanese word.</small></span>
+          {vocabularyDirection === "english-to-japanese" && <Check size={15} aria-hidden="true" />}
+        </button>
+      </div>}
+      <fieldset className="quiz-shuffle-options">
+        <legend>Smart Shuffle</legend>
+        <label><input type="radio" name="smart-shuffle" checked={smartShuffle} onChange={() => setSmartShuffle(true)} /> On</label>
+        <label><input type="radio" name="smart-shuffle" checked={!smartShuffle} onChange={() => setSmartShuffle(false)} /> Off</label>
+      </fieldset>
+      <div><button type="button" className="button button-dark" onClick={startQuiz}>Start quiz <ArrowRight size={15} /></button></div>
+    </section>
   </main>;
   if (mode !== "learn" && items.length === 0) return <main className="study-shell"><div className="study-empty"><span>頁</span><h1>No cards in this chapter yet.</h1><p>When you add vocabulary or kanji examples, you’ll find them here.</p><Link className="button button-dark" href={subjectPath}>Back to {subject}</Link></div></main>;
 
   return <main className={`study-shell ${focusMode ? "focus-mode" : "learn-mode"}`}>
     <div className="study-topline"><Link href={subjectPath} className="study-exit" onClick={mode === "quiz" ? confirmQuizExit : undefined}><ArrowLeft size={15} /><span>{chapterTitle} <i>/</i> {subject}</span></Link><span className="study-mode-label">{mode === "quiz" ? englishToJapaneseQuiz ? "JAPANESE WORD PRACTICE" : vocabularyQuiz ? "MEANING PRACTICE" : "READING PRACTICE" : mode === "flashcards" ? "FLASHCARDS" : "STUDY LIBRARY"}<b> · </b> {chapterId}</span><span className="study-mode-right">{focusMode && <span>FOCUS MODE</span>}<Link href={`/chapter/${chapterId}`} onClick={mode === "quiz" ? confirmQuizExit : undefined}>EXIT <span>×</span></Link></span></div>
-    {mode === "learn" ? <LearnView items={items} subject={subject} progress={progress} showRomaji={showRomaji} setShowRomaji={setShowRomaji} chapterId={chapterId} dueCount={dueItems.length} onShuffle={shuffle} /> : finished ? <Results results={results} itemsLength={items.length} restart={restart} mistakesOnly={() => { setQuizRunId(createQuizRunId()); setQuizCountsAsSession(false); smartOriginalRemaining.current = smartShuffle ? results.mistakes : null; setItems(smartShuffle ? smartShuffleItems(results.mistakes, progress) : results.mistakes); setIndex(0); setFinished(false); setResults(emptyResults()); setAnswer(""); setAnswerReadingOverride(null); setKanjiPickerOpen(false); setActiveKanjiCandidate(0); setMeaningAnswer(""); setFormalAnswer(false); setBeforeNounAnswer(false); setDistanceAnswer(""); setChecked(null); setRevealed(false); }} /> : <>
-      <div className={`session-progress ${mode === "quiz" ? "with-smart-shuffle" : ""}`}><span>{String(index + 1).padStart(2, "0")} <i>/</i> {String(items.length).padStart(2, "0")}</span><div><i style={{ width: `${((index + 1) / items.length) * 100}%` }} /></div>{mode === "quiz" && <button type="button" className={`smart-shuffle-toggle ${smartShuffle ? "is-active" : ""}`} aria-pressed={smartShuffle} title="Prioritize missed and difficult cards; shuffle ties." disabled={checked !== null} onClick={toggleSmartShuffle}><Shuffle size={12} /> SMART {smartShuffle ? "ON" : "OFF"}</button>}<button onClick={skip}>Skip <ArrowRight size={13} /></button></div>
+    {mode === "learn" ? <LearnView items={items} subject={subject} progress={progress} showRomaji={showRomaji} setShowRomaji={setShowRomaji} chapterId={chapterId} dueCount={dueItems.length} onShuffle={shuffle} /> : finished ? <Results results={results} itemsLength={items.length} restart={() => prepareQuiz(quizBaseItems ?? initialItems)} mistakesOnly={() => {
+      const mistakeKeys = new Set(results.mistakes.map((item) => item.key));
+      prepareQuiz((quizBaseItems ?? items).filter((item) => mistakeKeys.has(item.key)), false);
+    }} /> : <>
+      <div className={`session-progress ${mode === "quiz" ? "with-smart-shuffle" : ""}`}><span>{String(index + 1).padStart(2, "0")} <i>/</i> {String(items.length).padStart(2, "0")}</span><div><i style={{ width: `${((index + 1) / items.length) * 100}%` }} /></div>{mode === "quiz" && <button type="button" className={`smart-shuffle-toggle ${smartShuffle ? "is-active" : ""}`} disabled><Shuffle size={12} /> SMART {smartShuffle ? "ON" : "OFF"}</button>}<button onClick={skip}>Skip <ArrowRight size={13} /></button></div>
       <div className="study-card-stage" key={current?.key}>
         <div className="study-context">{current?.kanji && <span className="kanji-chip">KANJI {current.kanji}</span>}<span>{current?.category ?? (current?.kanji ? `${current.strokeCount} STROKES` : "CHAPTER WORD")}</span><button className="audio-button" onClick={speak} aria-label="Play Japanese pronunciation"><Volume2 size={16} /></button></div>
         <div className="study-prompt"><span className={`prompt-japanese ${mode === "flashcards" && activeDirection === "reverse" || englishToJapaneseQuiz ? "prompt-english" : ""}`}>{mode === "flashcards" && activeDirection === "reverse" ? current?.meanings.join(" · ") : englishToJapaneseQuiz ? describeVocabularyMeaning(current!) : kanjiInVocabulary || (vocabularyQuiz && !englishToJapaneseQuiz && currentHasKanji) || (mode === "flashcards" && currentHasKanji) ? renderKotobaWithFurigana(current?.japanese ?? "", current?.reading ?? "") : current?.japanese}</span>{mode === "quiz" ? <span className="prompt-meaning">{englishToJapaneseQuiz ? "TYPE THE JAPANESE WORD" : vocabularyQuiz ? "TYPE THE ENGLISH MEANING" : "TYPE THE READING + ENGLISH MEANING"}</span> : (mode !== "flashcards" || (Boolean(current?.kanji) && activeDirection !== "meaning") || activeDirection === "reverse") && <span className="prompt-meaning">{mode === "flashcards" && activeDirection === "reverse" ? "FIND THE JAPANESE" : current?.meanings.join(" · ")}</span>}</div>
@@ -562,7 +553,7 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
         </div> : <div className="quiz-answer-area">
           <form className="answer-form" onSubmit={(event) => { event.preventDefault(); if (!(event.nativeEvent as Event & { isComposing?: boolean }).isComposing && !composingRef.current) submit(); }}>
             <label htmlFor="reading-answer">YOUR ANSWER <span>{vocabularyQuiz ? englishToJapaneseQuiz ? "JAPANESE" : "ENGLISH" : "JAPANESE READING + ENGLISH MEANING"}</span></label>
-            <div className={`answer-input-wrap ${japaneseAnswerField ? "japanese-answer-wrap" : ""} ${checked === null ? "" : vocabularyQuiz ? checked ? "input-correct" : "input-wrong" : current?.acceptedAnswerPairs ? checked ? "input-correct" : "input-wrong" : matchesReading(answerReadingOverride ?? answer, current?.acceptedReadings ?? []) ? checked ? "input-correct" : "input-wrong" : "input-wrong"}`}>
+            <div className={`answer-input-wrap ${japaneseAnswerField ? "japanese-answer-wrap" : ""} ${checked === null ? "" : vocabularyQuiz ? checked ? "input-correct" : "input-wrong" : current?.acceptedAnswerPairs ? checked ? "input-correct" : "input-wrong" : matchesReading(quizReading(answerReadingOverride ?? answer), current?.acceptedReadings ?? []) ? checked ? "input-correct" : "input-wrong" : "input-wrong"}`}>
               <input ref={inputRef} id="reading-answer" aria-label={vocabularyQuiz ? englishToJapaneseQuiz ? "Japanese word; Hiragana, Katakana, Kanji, or Romaji accepted" : "English meaning" : "Japanese reading; Hiragana, Katakana, or Romaji accepted"} aria-expanded={vocabularyQuiz && kanjiPickerOpen} aria-controls={vocabularyQuiz && kanjiPickerOpen ? "kanji-suggestions" : undefined} autoComplete="off" autoCapitalize="off" spellCheck={vocabularyQuiz && !englishToJapaneseQuiz} lang={vocabularyQuiz && !englishToJapaneseQuiz ? "en" : "ja"} inputMode="text" placeholder={vocabularyQuiz ? englishToJapaneseQuiz ? "Type the Japanese word…" : "Type the meaning…" : `Type ${japaneseInputMode === "hiragana" ? "romaji or hiragana" : "romaji or katakana"}…`} value={answer} onChange={(event) => japaneseAnswerField ? updateReadingAnswer(event.currentTarget) : setAnswer(event.target.value)} onKeyDown={japaneseAnswerField ? handleJapaneseInputKeyDown : undefined} onCompositionStart={() => { composingRef.current = true; }} onCompositionEnd={(event) => { composingRef.current = false; if (japaneseAnswerField) updateReadingAnswer(event.currentTarget); }} disabled={checked !== null} />
               <span>↵</span>
               {vocabularyQuiz && kanjiPickerOpen && <div id="kanji-suggestions" className="kanji-suggestion-list" role="listbox" aria-label="Kanji suggestions">{kanjiSuggestions.length ? kanjiSuggestions.map((candidate, candidateIndex) => <button type="button" role="option" aria-selected={candidateIndex === activeKanjiCandidate} className={candidateIndex === activeKanjiCandidate ? "is-active" : ""} key={`${candidate.japanese}-${candidate.reading}`} onMouseDown={(event) => event.preventDefault()} onClick={() => chooseKanjiCandidate(candidate)}><strong>{candidate.japanese}</strong><span>{candidate.reading}</span></button>) : <span className="kanji-suggestions-empty">{answer ? "No matching kanji in your study library." : "Type a reading, then choose a suggestion."}</span>}</div>}
