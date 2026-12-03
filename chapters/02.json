@@ -1124,5 +1124,1453 @@
       "category": "もう一度聞こう"
     }
   ],
-  "kanji": []
+  "kanji": [
+    {
+      "id": "k018",
+      "character": "上",
+      "meanings": [
+        "Up",
+        "Above"
+      ],
+      "strokeCount": 3,
+      "onyomi": [
+        "じょう"
+      ],
+      "kunyomi": [
+        "うえ",
+        "あがる",
+        "あげる"
+      ],
+      "notes": "上手 is read じょうず as a whole word.",
+      "examples": [
+        {
+          "id": "k018-e001",
+          "japanese": "上",
+          "reading": "うえ",
+          "meanings": [
+            "Above",
+            "On top"
+          ],
+          "acceptedReadings": [
+            "うえ"
+          ]
+        },
+        {
+          "id": "k018-e002",
+          "japanese": "上げる",
+          "reading": "あげる",
+          "meanings": [
+            "To raise"
+          ],
+          "acceptedReadings": [
+            "あげる"
+          ]
+        },
+        {
+          "id": "k018-e003",
+          "japanese": "売り上げ",
+          "reading": "うりあげ",
+          "meanings": [
+            "Sales",
+            "Sales revenue"
+          ],
+          "acceptedReadings": [
+            "うりあげ"
+          ]
+        },
+        {
+          "id": "k018-e004",
+          "japanese": "上がる",
+          "reading": "あがる",
+          "meanings": [
+            "To rise",
+            "Go up"
+          ],
+          "acceptedReadings": [
+            "あがる"
+          ]
+        },
+        {
+          "id": "k018-e005",
+          "japanese": "上手な",
+          "reading": "じょうずな",
+          "meanings": [
+            "Skillful",
+            "Good at"
+          ],
+          "acceptedReadings": [
+            "じょうずな"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k019",
+      "character": "下",
+      "meanings": [
+        "Down",
+        "Below"
+      ],
+      "strokeCount": 3,
+      "onyomi": [
+        "か",
+        "げ"
+      ],
+      "kunyomi": [
+        "した",
+        "さがる",
+        "ください"
+      ],
+      "notes": "下手 is read へた as a whole word.",
+      "examples": [
+        {
+          "id": "k019-e001",
+          "japanese": "下",
+          "reading": "した",
+          "meanings": [
+            "Below",
+            "Under"
+          ],
+          "acceptedReadings": [
+            "した"
+          ]
+        },
+        {
+          "id": "k019-e002",
+          "japanese": "靴下",
+          "reading": "くつした",
+          "meanings": [
+            "Socks"
+          ],
+          "acceptedReadings": [
+            "くつした"
+          ]
+        },
+        {
+          "id": "k019-e003",
+          "japanese": "下がる",
+          "reading": "さがる",
+          "meanings": [
+            "To go down",
+            "Drop"
+          ],
+          "acceptedReadings": [
+            "さがる"
+          ]
+        },
+        {
+          "id": "k019-e004",
+          "japanese": "待って下さい",
+          "reading": "まってください",
+          "meanings": [
+            "Please wait"
+          ],
+          "acceptedReadings": [
+            "まってください"
+          ]
+        },
+        {
+          "id": "k019-e005",
+          "japanese": "下手な",
+          "reading": "へたな",
+          "meanings": [
+            "Unskillful",
+            "Bad at"
+          ],
+          "acceptedReadings": [
+            "へたな"
+          ]
+        },
+        {
+          "id": "k019-e006",
+          "japanese": "廊下",
+          "reading": "ろうか",
+          "meanings": [
+            "Hallway",
+            "Corridor"
+          ],
+          "acceptedReadings": [
+            "ろうか"
+          ]
+        },
+        {
+          "id": "k019-e007",
+          "japanese": "下宿する",
+          "reading": "げしゅくする",
+          "meanings": [
+            "To live in rented lodgings"
+          ],
+          "acceptedReadings": [
+            "げしゅくする"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k020",
+      "character": "中",
+      "meanings": [
+        "Middle",
+        "Inside"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "じゅう",
+        "ちゅう"
+      ],
+      "kunyomi": [
+        "なか"
+      ],
+      "examples": [
+        {
+          "id": "k020-e001",
+          "japanese": "中",
+          "reading": "なか",
+          "meanings": [
+            "Inside",
+            "Middle"
+          ],
+          "acceptedReadings": [
+            "なか"
+          ]
+        },
+        {
+          "id": "k020-e002",
+          "japanese": "背中",
+          "reading": "せなか",
+          "meanings": [
+            "One’s back"
+          ],
+          "acceptedReadings": [
+            "せなか"
+          ]
+        },
+        {
+          "id": "k020-e003",
+          "japanese": "一日中",
+          "reading": "いちにちじゅう",
+          "meanings": [
+            "All day"
+          ],
+          "acceptedReadings": [
+            "いちにちじゅう"
+          ]
+        },
+        {
+          "id": "k020-e004",
+          "japanese": "電話中",
+          "reading": "でんわちゅう",
+          "meanings": [
+            "On the phone"
+          ],
+          "acceptedReadings": [
+            "でんわちゅう"
+          ]
+        },
+        {
+          "id": "k020-e005",
+          "japanese": "途中",
+          "reading": "とちゅう",
+          "meanings": [
+            "On the way",
+            "In the middle of something"
+          ],
+          "acceptedReadings": [
+            "とちゅう"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k021",
+      "character": "大",
+      "meanings": [
+        "Big",
+        "Large"
+      ],
+      "strokeCount": 3,
+      "onyomi": [
+        "だい",
+        "たい"
+      ],
+      "kunyomi": [
+        "おおきい"
+      ],
+      "notes": "大人 is read おとな as a whole word.",
+      "examples": [
+        {
+          "id": "k021-e001",
+          "japanese": "大きい",
+          "reading": "おおきい",
+          "meanings": [
+            "Big",
+            "Large"
+          ],
+          "acceptedReadings": [
+            "おおきい"
+          ]
+        },
+        {
+          "id": "k021-e002",
+          "japanese": "大勢",
+          "reading": "おおぜい",
+          "meanings": [
+            "Many people"
+          ],
+          "acceptedReadings": [
+            "おおぜい"
+          ]
+        },
+        {
+          "id": "k021-e003",
+          "japanese": "大人",
+          "reading": "おとな",
+          "meanings": [
+            "Adult"
+          ],
+          "acceptedReadings": [
+            "おとな"
+          ]
+        },
+        {
+          "id": "k021-e004",
+          "japanese": "大学",
+          "reading": "だいがく",
+          "meanings": [
+            "University",
+            "College"
+          ],
+          "acceptedReadings": [
+            "だいがく"
+          ]
+        },
+        {
+          "id": "k021-e005",
+          "japanese": "大丈夫な",
+          "reading": "だいじょうぶな",
+          "meanings": [
+            "Fine",
+            "Okay"
+          ],
+          "acceptedReadings": [
+            "だいじょうぶな"
+          ]
+        },
+        {
+          "id": "k021-e006",
+          "japanese": "大切な",
+          "reading": "たいせつな",
+          "meanings": [
+            "Important",
+            "Precious"
+          ],
+          "acceptedReadings": [
+            "たいせつな"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k022",
+      "character": "太",
+      "meanings": [
+        "Thick",
+        "Fat"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "たい"
+      ],
+      "kunyomi": [
+        "ふとい",
+        "ふとる"
+      ],
+      "examples": [
+        {
+          "id": "k022-e001",
+          "japanese": "太い",
+          "reading": "ふとい",
+          "meanings": [
+            "Thick"
+          ],
+          "acceptedReadings": [
+            "ふとい"
+          ]
+        },
+        {
+          "id": "k022-e002",
+          "japanese": "太る",
+          "reading": "ふとる",
+          "meanings": [
+            "To gain weight"
+          ],
+          "acceptedReadings": [
+            "ふとる"
+          ]
+        },
+        {
+          "id": "k022-e003",
+          "japanese": "太陽",
+          "reading": "たいよう",
+          "meanings": [
+            "The sun"
+          ],
+          "acceptedReadings": [
+            "たいよう"
+          ]
+        },
+        {
+          "id": "k022-e004",
+          "japanese": "太平洋",
+          "reading": "たいへいよう",
+          "meanings": [
+            "Pacific Ocean"
+          ],
+          "acceptedReadings": [
+            "たいへいよう"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k023",
+      "character": "小",
+      "meanings": [
+        "Small",
+        "Little"
+      ],
+      "strokeCount": 3,
+      "onyomi": [
+        "しょう"
+      ],
+      "kunyomi": [
+        "ちいさい",
+        "こ"
+      ],
+      "examples": [
+        {
+          "id": "k023-e001",
+          "japanese": "小さい",
+          "reading": "ちいさい",
+          "meanings": [
+            "Small",
+            "Little"
+          ],
+          "acceptedReadings": [
+            "ちいさい"
+          ]
+        },
+        {
+          "id": "k023-e002",
+          "japanese": "小川さん",
+          "reading": "おがわさん",
+          "meanings": [
+            "Mr./Ms. Ogawa"
+          ],
+          "acceptedReadings": [
+            "おがわさん"
+          ]
+        },
+        {
+          "id": "k023-e003",
+          "japanese": "小鳥",
+          "reading": "ことり",
+          "meanings": [
+            "Small bird"
+          ],
+          "acceptedReadings": [
+            "ことり"
+          ]
+        },
+        {
+          "id": "k023-e004",
+          "japanese": "小切手",
+          "reading": "こぎって",
+          "meanings": [
+            "Check",
+            "Cheque"
+          ],
+          "acceptedReadings": [
+            "こぎって"
+          ]
+        },
+        {
+          "id": "k023-e005",
+          "japanese": "小学校",
+          "reading": "しょうがっこう",
+          "meanings": [
+            "Elementary school"
+          ],
+          "acceptedReadings": [
+            "しょうがっこう"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k024",
+      "character": "少",
+      "meanings": [
+        "Few",
+        "A Little"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "しょう"
+      ],
+      "kunyomi": [
+        "すこし",
+        "すくない"
+      ],
+      "examples": [
+        {
+          "id": "k024-e001",
+          "japanese": "少し",
+          "reading": "すこし",
+          "meanings": [
+            "A little",
+            "A bit"
+          ],
+          "acceptedReadings": [
+            "すこし"
+          ]
+        },
+        {
+          "id": "k024-e002",
+          "japanese": "少ない",
+          "reading": "すくない",
+          "meanings": [
+            "Few",
+            "Scarce"
+          ],
+          "acceptedReadings": [
+            "すくない"
+          ]
+        },
+        {
+          "id": "k024-e003",
+          "japanese": "少年",
+          "reading": "しょうねん",
+          "meanings": [
+            "Boy"
+          ],
+          "acceptedReadings": [
+            "しょうねん"
+          ]
+        },
+        {
+          "id": "k024-e004",
+          "japanese": "少女",
+          "reading": "しょうじょ",
+          "meanings": [
+            "Girl"
+          ],
+          "acceptedReadings": [
+            "しょうじょ"
+          ]
+        },
+        {
+          "id": "k024-e005",
+          "japanese": "多少",
+          "reading": "たしょう",
+          "meanings": [
+            "Somewhat",
+            "More or less"
+          ],
+          "acceptedReadings": [
+            "たしょう"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k025",
+      "character": "入",
+      "meanings": [
+        "Enter",
+        "Put In"
+      ],
+      "strokeCount": 2,
+      "onyomi": [
+        "にゅう"
+      ],
+      "kunyomi": [
+        "はいる",
+        "いれる"
+      ],
+      "examples": [
+        {
+          "id": "k025-e001",
+          "japanese": "入る",
+          "reading": "はいる",
+          "meanings": [
+            "To enter"
+          ],
+          "acceptedReadings": [
+            "はいる"
+          ]
+        },
+        {
+          "id": "k025-e002",
+          "japanese": "入れる",
+          "reading": "いれる",
+          "meanings": [
+            "To put something in"
+          ],
+          "acceptedReadings": [
+            "いれる"
+          ]
+        },
+        {
+          "id": "k025-e003",
+          "japanese": "入り口",
+          "reading": "いりぐち",
+          "meanings": [
+            "Entrance"
+          ],
+          "acceptedReadings": [
+            "いりぐち"
+          ]
+        },
+        {
+          "id": "k025-e004",
+          "japanese": "入学する",
+          "reading": "にゅうがくする",
+          "meanings": [
+            "To enter a school",
+            "Enroll"
+          ],
+          "acceptedReadings": [
+            "にゅうがくする"
+          ]
+        },
+        {
+          "id": "k025-e005",
+          "japanese": "輸入する",
+          "reading": "ゆにゅうする",
+          "meanings": [
+            "To import"
+          ],
+          "acceptedReadings": [
+            "ゆにゅうする"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k026",
+      "character": "出",
+      "meanings": [
+        "Go Out",
+        "Take Out"
+      ],
+      "strokeCount": 5,
+      "onyomi": [
+        "しゅつ"
+      ],
+      "kunyomi": [
+        "でる",
+        "だす"
+      ],
+      "examples": [
+        {
+          "id": "k026-e001",
+          "japanese": "出る",
+          "reading": "でる",
+          "meanings": [
+            "To go out",
+            "Leave",
+            "Attend"
+          ],
+          "acceptedReadings": [
+            "でる"
+          ]
+        },
+        {
+          "id": "k026-e002",
+          "japanese": "出口",
+          "reading": "でぐち",
+          "meanings": [
+            "Exit"
+          ],
+          "acceptedReadings": [
+            "でぐち"
+          ]
+        },
+        {
+          "id": "k026-e003",
+          "japanese": "出す",
+          "reading": "だす",
+          "meanings": [
+            "To take out",
+            "Send"
+          ],
+          "acceptedReadings": [
+            "だす"
+          ]
+        },
+        {
+          "id": "k026-e004",
+          "japanese": "思い出す",
+          "reading": "おもいだす",
+          "meanings": [
+            "To remember",
+            "Recall"
+          ],
+          "acceptedReadings": [
+            "おもいだす"
+          ]
+        },
+        {
+          "id": "k026-e005",
+          "japanese": "輸出する",
+          "reading": "ゆしゅつする",
+          "meanings": [
+            "To export"
+          ],
+          "acceptedReadings": [
+            "ゆしゅつする"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k027",
+      "character": "子",
+      "meanings": [
+        "Child"
+      ],
+      "strokeCount": 3,
+      "onyomi": [
+        "し"
+      ],
+      "kunyomi": [
+        "こ"
+      ],
+      "examples": [
+        {
+          "id": "k027-e001",
+          "japanese": "子供",
+          "reading": "こども",
+          "meanings": [
+            "Child",
+            "Children"
+          ],
+          "acceptedReadings": [
+            "こども"
+          ]
+        },
+        {
+          "id": "k027-e002",
+          "japanese": "男の子",
+          "reading": "おとこのこ",
+          "meanings": [
+            "Boy"
+          ],
+          "acceptedReadings": [
+            "おとこのこ"
+          ]
+        },
+        {
+          "id": "k027-e003",
+          "japanese": "女の子",
+          "reading": "おんなのこ",
+          "meanings": [
+            "Girl"
+          ],
+          "acceptedReadings": [
+            "おんなのこ"
+          ]
+        },
+        {
+          "id": "k027-e004",
+          "japanese": "お子さん",
+          "reading": "おこさん",
+          "meanings": [
+            "Someone else’s child"
+          ],
+          "acceptedReadings": [
+            "おこさん"
+          ]
+        },
+        {
+          "id": "k027-e005",
+          "japanese": "帽子",
+          "reading": "ぼうし",
+          "meanings": [
+            "Hat",
+            "Cap"
+          ],
+          "acceptedReadings": [
+            "ぼうし"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k028",
+      "character": "学",
+      "meanings": [
+        "Study",
+        "Learning"
+      ],
+      "strokeCount": 8,
+      "onyomi": [
+        "がく",
+        "がっ"
+      ],
+      "kunyomi": [],
+      "notes": "In 学校 (がっこう), がっ is a sound change from がく.",
+      "examples": [
+        {
+          "id": "k028-e001",
+          "japanese": "学生",
+          "reading": "がくせい",
+          "meanings": [
+            "Student"
+          ],
+          "acceptedReadings": [
+            "がくせい"
+          ]
+        },
+        {
+          "id": "k028-e002",
+          "japanese": "大学",
+          "reading": "だいがく",
+          "meanings": [
+            "University",
+            "College"
+          ],
+          "acceptedReadings": [
+            "だいがく"
+          ]
+        },
+        {
+          "id": "k028-e003",
+          "japanese": "留学生",
+          "reading": "りゅうがくせい",
+          "meanings": [
+            "International student"
+          ],
+          "acceptedReadings": [
+            "りゅうがくせい"
+          ]
+        },
+        {
+          "id": "k028-e004",
+          "japanese": "学部",
+          "reading": "がくぶ",
+          "meanings": [
+            "Faculty",
+            "Academic division"
+          ],
+          "acceptedReadings": [
+            "がくぶ"
+          ]
+        },
+        {
+          "id": "k028-e005",
+          "japanese": "数学",
+          "reading": "すうがく",
+          "meanings": [
+            "Mathematics"
+          ],
+          "acceptedReadings": [
+            "すうがく"
+          ]
+        },
+        {
+          "id": "k028-e006",
+          "japanese": "学校",
+          "reading": "がっこう",
+          "meanings": [
+            "School"
+          ],
+          "acceptedReadings": [
+            "がっこう"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k029",
+      "character": "四",
+      "meanings": [
+        "Four"
+      ],
+      "strokeCount": 5,
+      "onyomi": [
+        "し"
+      ],
+      "kunyomi": [
+        "よっつ",
+        "よん"
+      ],
+      "examples": [
+        {
+          "id": "k029-e001",
+          "japanese": "四つ",
+          "reading": "よっつ",
+          "meanings": [
+            "Four things"
+          ],
+          "acceptedReadings": [
+            "よっつ"
+          ]
+        },
+        {
+          "id": "k029-e002",
+          "japanese": "四日",
+          "reading": "よっか",
+          "meanings": [
+            "Four days",
+            "Fourth day of the month"
+          ],
+          "acceptedReadings": [
+            "よっか"
+          ]
+        },
+        {
+          "id": "k029-e003",
+          "japanese": "四",
+          "reading": "よん",
+          "meanings": [
+            "Four"
+          ],
+          "acceptedReadings": [
+            "よん",
+            "し"
+          ]
+        },
+        {
+          "id": "k029-e004",
+          "japanese": "四年",
+          "reading": "よねん",
+          "meanings": [
+            "Four years"
+          ],
+          "acceptedReadings": [
+            "よねん"
+          ]
+        },
+        {
+          "id": "k029-e005",
+          "japanese": "四月",
+          "reading": "しがつ",
+          "meanings": [
+            "April"
+          ],
+          "acceptedReadings": [
+            "しがつ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k030",
+      "character": "五",
+      "meanings": [
+        "Five"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "ご"
+      ],
+      "kunyomi": [
+        "いつつ"
+      ],
+      "examples": [
+        {
+          "id": "k030-e001",
+          "japanese": "五つ",
+          "reading": "いつつ",
+          "meanings": [
+            "Five things"
+          ],
+          "acceptedReadings": [
+            "いつつ"
+          ]
+        },
+        {
+          "id": "k030-e002",
+          "japanese": "五日",
+          "reading": "いつか",
+          "meanings": [
+            "Five days",
+            "Fifth day of the month"
+          ],
+          "acceptedReadings": [
+            "いつか"
+          ]
+        },
+        {
+          "id": "k030-e003",
+          "japanese": "五",
+          "reading": "ご",
+          "meanings": [
+            "Five"
+          ],
+          "acceptedReadings": [
+            "ご"
+          ]
+        },
+        {
+          "id": "k030-e004",
+          "japanese": "五月",
+          "reading": "ごがつ",
+          "meanings": [
+            "May"
+          ],
+          "acceptedReadings": [
+            "ごがつ"
+          ]
+        },
+        {
+          "id": "k030-e005",
+          "japanese": "五年",
+          "reading": "ごねん",
+          "meanings": [
+            "Five years"
+          ],
+          "acceptedReadings": [
+            "ごねん"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k031",
+      "character": "六",
+      "meanings": [
+        "Six"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "ろく",
+        "ろっ"
+      ],
+      "kunyomi": [
+        "むっつ"
+      ],
+      "notes": "In 六分 (ろっぷん), ろっ is a sound change from ろく.",
+      "examples": [
+        {
+          "id": "k031-e001",
+          "japanese": "六つ",
+          "reading": "むっつ",
+          "meanings": [
+            "Six things"
+          ],
+          "acceptedReadings": [
+            "むっつ"
+          ]
+        },
+        {
+          "id": "k031-e002",
+          "japanese": "六日",
+          "reading": "むいか",
+          "meanings": [
+            "Six days",
+            "Sixth day of the month"
+          ],
+          "acceptedReadings": [
+            "むいか"
+          ]
+        },
+        {
+          "id": "k031-e003",
+          "japanese": "六月",
+          "reading": "ろくがつ",
+          "meanings": [
+            "June"
+          ],
+          "acceptedReadings": [
+            "ろくがつ"
+          ]
+        },
+        {
+          "id": "k031-e004",
+          "japanese": "六年",
+          "reading": "ろくねん",
+          "meanings": [
+            "Six years"
+          ],
+          "acceptedReadings": [
+            "ろくねん"
+          ]
+        },
+        {
+          "id": "k031-e005",
+          "japanese": "六分",
+          "reading": "ろっぷん",
+          "meanings": [
+            "Six minutes"
+          ],
+          "acceptedReadings": [
+            "ろっぷん"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k032",
+      "character": "七",
+      "meanings": [
+        "Seven"
+      ],
+      "strokeCount": 2,
+      "onyomi": [
+        "しち"
+      ],
+      "kunyomi": [
+        "ななつ",
+        "なな"
+      ],
+      "examples": [
+        {
+          "id": "k032-e001",
+          "japanese": "七つ",
+          "reading": "ななつ",
+          "meanings": [
+            "Seven things"
+          ],
+          "acceptedReadings": [
+            "ななつ"
+          ]
+        },
+        {
+          "id": "k032-e002",
+          "japanese": "七日",
+          "reading": "なのか",
+          "meanings": [
+            "Seven days",
+            "Seventh day of the month"
+          ],
+          "acceptedReadings": [
+            "なのか"
+          ]
+        },
+        {
+          "id": "k032-e003",
+          "japanese": "七",
+          "reading": "なな",
+          "meanings": [
+            "Seven"
+          ],
+          "acceptedReadings": [
+            "なな",
+            "しち"
+          ]
+        },
+        {
+          "id": "k032-e004",
+          "japanese": "七月",
+          "reading": "しちがつ",
+          "meanings": [
+            "July"
+          ],
+          "acceptedReadings": [
+            "しちがつ"
+          ]
+        },
+        {
+          "id": "k032-e005",
+          "japanese": "七年",
+          "reading": "ななねん",
+          "meanings": [
+            "Seven years"
+          ],
+          "acceptedReadings": [
+            "ななねん",
+            "しちねん"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k033",
+      "character": "八",
+      "meanings": [
+        "Eight"
+      ],
+      "strokeCount": 2,
+      "onyomi": [
+        "はち",
+        "はっ"
+      ],
+      "kunyomi": [
+        "やっつ"
+      ],
+      "notes": "In 八分 (はっぷん), はっ is a sound change from はち.",
+      "examples": [
+        {
+          "id": "k033-e001",
+          "japanese": "八つ",
+          "reading": "やっつ",
+          "meanings": [
+            "Eight things"
+          ],
+          "acceptedReadings": [
+            "やっつ"
+          ]
+        },
+        {
+          "id": "k033-e002",
+          "japanese": "八日",
+          "reading": "ようか",
+          "meanings": [
+            "Eight days",
+            "Eighth day of the month"
+          ],
+          "acceptedReadings": [
+            "ようか"
+          ]
+        },
+        {
+          "id": "k033-e003",
+          "japanese": "八月",
+          "reading": "はちがつ",
+          "meanings": [
+            "August"
+          ],
+          "acceptedReadings": [
+            "はちがつ"
+          ]
+        },
+        {
+          "id": "k033-e004",
+          "japanese": "八年",
+          "reading": "はちねん",
+          "meanings": [
+            "Eight years"
+          ],
+          "acceptedReadings": [
+            "はちねん"
+          ]
+        },
+        {
+          "id": "k033-e005",
+          "japanese": "八分",
+          "reading": "はっぷん",
+          "meanings": [
+            "Eight minutes"
+          ],
+          "acceptedReadings": [
+            "はっぷん"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k034",
+      "character": "九",
+      "meanings": [
+        "Nine"
+      ],
+      "strokeCount": 2,
+      "onyomi": [
+        "きゅう",
+        "く"
+      ],
+      "kunyomi": [
+        "ここのつ"
+      ],
+      "examples": [
+        {
+          "id": "k034-e001",
+          "japanese": "九つ",
+          "reading": "ここのつ",
+          "meanings": [
+            "Nine things"
+          ],
+          "acceptedReadings": [
+            "ここのつ"
+          ]
+        },
+        {
+          "id": "k034-e002",
+          "japanese": "九日",
+          "reading": "ここのか",
+          "meanings": [
+            "Nine days",
+            "Ninth day of the month"
+          ],
+          "acceptedReadings": [
+            "ここのか"
+          ]
+        },
+        {
+          "id": "k034-e003",
+          "japanese": "九",
+          "reading": "きゅう",
+          "meanings": [
+            "Nine"
+          ],
+          "acceptedReadings": [
+            "きゅう",
+            "く"
+          ]
+        },
+        {
+          "id": "k034-e004",
+          "japanese": "九年",
+          "reading": "きゅうねん",
+          "meanings": [
+            "Nine years"
+          ],
+          "acceptedReadings": [
+            "きゅうねん"
+          ]
+        },
+        {
+          "id": "k034-e005",
+          "japanese": "九月",
+          "reading": "くがつ",
+          "meanings": [
+            "September"
+          ],
+          "acceptedReadings": [
+            "くがつ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k035",
+      "character": "十",
+      "meanings": [
+        "Ten"
+      ],
+      "strokeCount": 2,
+      "onyomi": [
+        "じゅう",
+        "じゅっ"
+      ],
+      "kunyomi": [
+        "とお"
+      ],
+      "notes": "十分 is read じゅうぶん when it means “enough” and じゅっぷん or じっぷん when it means “ten minutes.” 二十日 (はつか) and 二十歳 (はたち) have special whole-word readings.",
+      "examples": [
+        {
+          "id": "k035-e001",
+          "japanese": "十",
+          "reading": "とお",
+          "meanings": [
+            "Ten"
+          ],
+          "acceptedReadings": [
+            "とお"
+          ]
+        },
+        {
+          "id": "k035-e002",
+          "japanese": "十日",
+          "reading": "とおか",
+          "meanings": [
+            "Ten days",
+            "Tenth day of the month"
+          ],
+          "acceptedReadings": [
+            "とおか"
+          ]
+        },
+        {
+          "id": "k035-e003",
+          "japanese": "十月",
+          "reading": "じゅうがつ",
+          "meanings": [
+            "October"
+          ],
+          "acceptedReadings": [
+            "じゅうがつ"
+          ]
+        },
+        {
+          "id": "k035-e004",
+          "japanese": "十分な",
+          "reading": "じゅうぶんな",
+          "meanings": [
+            "Enough",
+            "Sufficient"
+          ],
+          "acceptedReadings": [
+            "じゅうぶんな"
+          ]
+        },
+        {
+          "id": "k035-e005",
+          "japanese": "十分",
+          "reading": "じゅっぷん",
+          "meanings": [
+            "Ten minutes"
+          ],
+          "acceptedReadings": [
+            "じゅっぷん",
+            "じっぷん"
+          ]
+        },
+        {
+          "id": "k035-e006",
+          "japanese": "二十日",
+          "reading": "はつか",
+          "meanings": [
+            "Twenty days",
+            "Twentieth day of the month"
+          ],
+          "acceptedReadings": [
+            "はつか"
+          ]
+        },
+        {
+          "id": "k035-e007",
+          "japanese": "二十歳",
+          "reading": "はたち",
+          "meanings": [
+            "Twenty years old"
+          ],
+          "acceptedReadings": [
+            "はたち"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k036",
+      "character": "古",
+      "meanings": [
+        "Old"
+      ],
+      "strokeCount": 5,
+      "onyomi": [
+        "こ"
+      ],
+      "kunyomi": [
+        "ふるい"
+      ],
+      "examples": [
+        {
+          "id": "k036-e001",
+          "japanese": "古い",
+          "reading": "ふるい",
+          "meanings": [
+            "Old"
+          ],
+          "acceptedReadings": [
+            "ふるい"
+          ]
+        },
+        {
+          "id": "k036-e002",
+          "japanese": "中古車",
+          "reading": "ちゅうこしゃ",
+          "meanings": [
+            "Used car"
+          ],
+          "acceptedReadings": [
+            "ちゅうこしゃ"
+          ]
+        }
+      ]
+    }
+  ]
 }
