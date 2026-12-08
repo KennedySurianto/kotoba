@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, RotateCcw, Shuffle, Volume2, X } from "lucide-react";
-import { toHiragana, toKatakana } from "wanakana";
+import { convertJapaneseInput, type JapaneseInputMode } from "@/lib/japanese/input";
 import { matchesKanjiAnswer, matchesMeaning, matchesReading, normalizeReading, romaji } from "@/lib/japanese";
 import { playUiSound } from "@/lib/ui-sound";
 import { loadProgress, recordAnswer, recordCompletedQuiz, recordCorrectQuizAnswer, setDifficult, type ProgressStore } from "@/lib/storage/progress";
@@ -14,26 +14,6 @@ import type { JapaneseInputCandidate, StudyItem } from "@/lib/study/types";
 
 type Mode = "learn" | "flashcards" | "quiz";
 type VocabularyQuizDirection = "japanese-to-english" | "english-to-japanese";
-type JapaneseInputMode = "hiragana" | "katakana" | "kanji";
-
-const quizKanaMapping = { di: "でぃ", dji: "ぢ" };
-
-function convertJapaneseInput(value: string, mode: JapaneseInputMode) {
-  const hasPendingN = /n$/i.test(value) && !/nn$/i.test(value);
-  const pendingN = hasPendingN ? value.slice(-1) : "";
-  const input = hasPendingN ? value.slice(0, -1) : value;
-  // Rejoin with the Japanese long vowel mark after converting each segment.
-  const converted = input.split("-").map((part) => {
-    const kana = toHiragana(part, {
-      IMEMode: "toHiragana",
-      convertLongVowelMark: false,
-      customKanaMapping: quizKanaMapping,
-    });
-    return mode === "katakana" ? toKatakana(kana, { passRomaji: true }) : kana;
-  }).join("\u30fc");
-  return converted + pendingN;
-}
-
 function quizReading(value: string) {
   return value.replace(/-/g, "\u30fc");
 }

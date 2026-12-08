@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TextbookQuizSchema } from "./textbook-quiz-schema";
 
 const JapaneseText = z.string().min(1);
 const Reading = z.object({
@@ -33,6 +34,7 @@ export const ChapterSchema = z.object({
   description: z.string().default(""),
   vocabulary: z.array(VocabularySchema),
   kanji: z.array(KanjiSchema),
+  textbookQuiz: TextbookQuizSchema.optional(),
 });
 
 export type Vocabulary = z.infer<typeof VocabularySchema>;

@@ -3,6 +3,131 @@
   "title": "Chapter 02",
   "titleJapanese": "場所・買い物・食べ物",
   "description": "Finding places, shopping, food, and common restaurant interactions.",
+  "textbookQuiz": [
+    {
+      "id": "p11-1",
+      "page": 11,
+      "title": "Kanji meanings",
+      "instruction": "Type the English meaning of the kanji.",
+      "questions": [
+        {"id":"p11-1-1","type":"meaning","prompt":"古","answers":[["old"]]},
+        {"id":"p11-1-2","type":"meaning","prompt":"七","answers":[["seven","7"]]},
+        {"id":"p11-1-3","type":"meaning","prompt":"四","answers":[["four","4"]]},
+        {"id":"p11-1-4","type":"meaning","prompt":"学","answers":[["study","learning","to study","to learn"]]},
+        {"id":"p11-1-5","type":"meaning","prompt":"子","answers":[["child","children","kid"]]},
+        {"id":"p11-1-6","type":"meaning","prompt":"上","answers":[["up","above","top","on top","upper"]]},
+        {"id":"p11-1-7","type":"meaning","prompt":"五","answers":[["five","5"]]},
+        {"id":"p11-1-8","type":"meaning","prompt":"下","answers":[["down","below","under","lower","bottom"]]},
+        {"id":"p11-1-9","type":"meaning","prompt":"中","answers":[["middle","inside","center","centre","in"]]},
+        {"id":"p11-1-10","type":"meaning","prompt":"小","answers":[["small","little"]]},
+        {"id":"p11-1-11","type":"meaning","prompt":"少","answers":[["few","a few","a little","little","a small amount"]]},
+        {"id":"p11-1-12","type":"meaning","prompt":"太","answers":[["thick","fat"]]},
+        {"id":"p11-1-13","type":"meaning","prompt":"十","answers":[["ten","10"]]},
+        {"id":"p11-1-14","type":"meaning","prompt":"大","answers":[["big","large"]]},
+        {"id":"p11-1-15","type":"meaning","prompt":"九","answers":[["nine","9"]]},
+        {"id":"p11-1-16","type":"meaning","prompt":"入","answers":[["enter","to enter","go in","come in","put in","to put in"]]},
+        {"id":"p11-1-17","type":"meaning","prompt":"六","answers":[["six","6"]]},
+        {"id":"p11-1-18","type":"meaning","prompt":"出","answers":[["exit","go out","come out","leave","to go out","to leave","to exit","take out","to take out"]]},
+        {"id":"p11-1-19","type":"meaning","prompt":"八","answers":[["eight","8"]]}
+      ]
+    },
+    {
+      "id": "p11-2",
+      "page": 11,
+      "title": "Match the meanings",
+      "instruction": "Choose the meaning from the textbook’s answer bank.",
+      "questions": [
+        {"id":"p11-2-1","type":"choice","prompt":"大人","choices":["A small river","Used","An adult","A middle school","A girl"],"correctIndex":2},
+        {"id":"p11-2-2","type":"choice","prompt":"中古","choices":["A small river","Used","An adult","A middle school","A girl"],"correctIndex":1},
+        {"id":"p11-2-3","type":"choice","prompt":"中学","choices":["A small river","Used","An adult","A middle school","A girl"],"correctIndex":3},
+        {"id":"p11-2-4","type":"choice","prompt":"少女","choices":["A small river","Used","An adult","A middle school","A girl"],"correctIndex":4},
+        {"id":"p11-2-5","type":"choice","prompt":"小川","choices":["A small river","Used","An adult","A middle school","A girl"],"correctIndex":0}
+      ]
+    },
+    {
+      "id": "p11-3",
+      "page": 11,
+      "title": "Word meanings",
+      "instruction": "Type what each word means in English.",
+      "questions": [
+        {"id":"p11-3-1","type":"meaning","prompt":"男子","answers":[["boy","a boy","male","young man","a young man"]]},
+        {"id":"p11-3-2","type":"meaning","prompt":"九十八","answers":[["98","ninety-eight","ninety eight"]]},
+        {"id":"p11-3-3","type":"meaning","prompt":"小学","answers":[["elementary school","primary school","grade school"]]},
+        {"id":"p11-3-4","type":"meaning","prompt":"七人","answers":[["seven people","7 people","seven persons","7 persons"]]},
+        {"id":"p11-3-5","type":"meaning","prompt":"古本","answers":[["used book","a used book","secondhand book","second-hand book","second hand book","old book","an old book"]]},
+        {"id":"p11-3-6","type":"meaning","prompt":"入学","answers":[["school enrollment","school enrolment","enrollment","enrolment","entering school","enter school","to enter school","school admission","admission to school","enrolling in school"]]},
+        {"id":"p11-3-7","type":"meaning","prompt":"出口","answers":[["exit","way out","an exit"]]},
+        {"id":"p11-3-8","type":"meaning","prompt":"入口","answers":[["entrance","entry","entryway","an entrance","way in"]]}
+      ]
+    },
+    {
+      "id": "p63-1",
+      "page": 63,
+      "title": "Keyboard input",
+      "instruction": "Choose the romaji that produces the word.",
+      "questions": [
+        {"id":"p63-1-1","type":"choice","prompt":"四つ","choices":["yonn tsu","shi tsu","yot tsu"],"correctIndex":2},
+        {"id":"p63-1-2","type":"choice","prompt":"女の人","choices":["otoko no hito","onna no hito","otoko no ko"],"correctIndex":1},
+        {"id":"p63-1-3","type":"choice","prompt":"九つ","choices":["kokono tsu","nana tsu","yat tsu"],"correctIndex":0},
+        {"id":"p63-1-4","type":"choice","prompt":"大学","choices":["dai gaku","oo gaku","tai gakku"],"correctIndex":0},
+        {"id":"p63-1-5","type":"choice","prompt":"古い","choices":["furu i","fru i","fuuru i"],"correctIndex":0}
+      ]
+    },
+    {
+      "id": "p63-2",
+      "page": 63,
+      "title": "Hiragana readings",
+      "instruction": "Choose the correct hiragana reading.",
+      "questions": [
+        {"id":"p63-2-1","type":"choice","prompt":"大人","choices":["だいにん","おとな","おおひと"],"correctIndex":1},
+        {"id":"p63-2-2","type":"choice","prompt":"少ない","choices":["すくない","すこしない","しょうない"],"correctIndex":0},
+        {"id":"p63-2-3","type":"choice","prompt":"男の子","choices":["おんなのこ","おとこのひと","おとこのこ"],"correctIndex":2},
+        {"id":"p63-2-4","type":"choice","prompt":"入口","choices":["はいりぐち","いりぐち","いりくち"],"correctIndex":1},
+        {"id":"p63-2-5","type":"choice","prompt":"入学","choices":["はいるがく","にゅうがっこう","にゅうがく"],"correctIndex":2}
+      ]
+    },
+    {
+      "id": "p63-3",
+      "page": 63,
+      "title": "Read the underlined parts",
+      "instruction": "Type the reading of each underlined part in hiragana.",
+      "questions": [
+        {"id":"p63-3-1","type":"reading","prompt":"【大人】【五人】と【子ども】【八人】です。","answers":[["おとな"],["ごにん"],["こども"],["はちにん"]]},
+        {"id":"p63-3-2","type":"reading","prompt":"【小さい】のを【五つ】、【大きい】のを【七つ】、【下さい】。","answers":[["ちいさい"],["いつつ"],["おおきい"],["ななつ"],["ください"]]},
+        {"id":"p63-3-3","type":"reading","prompt":"いつも【九時】ごろ、おふろに【入ります】。","answers":[["くじ"],["はいります"]]},
+        {"id":"p63-3-4","type":"reading","prompt":"このエレベーターは、【上】に{行|い}きますか。","answers":[["うえ"]]},
+        {"id":"p63-3-5","type":"reading","prompt":"{日本|にほん}の【小学校】は【六】{年|ねん}、{中学校|ちゅうがっこう}は【三】{年|ねん}ですよ。","answers":[["しょうがっこう"],["ろく"],["さん"]]}
+      ]
+    },
+    {
+      "id": "p64-1",
+      "page": 64,
+      "title": "Choose the kanji",
+      "instruction": "Choose the kanji spelling of the underlined part.",
+      "questions": [
+        {"id":"p64-1-1","type":"choice","prompt":"どの【だいがく】に{行|い}きましたか。","choices":["大学","太学","人学"],"correctIndex":0},
+        {"id":"p64-1-2","type":"choice","prompt":"{今|いま}、【にじゅうよん】さいです。","choices":["十二四","二十四","二四"],"correctIndex":1},
+        {"id":"p64-1-3","type":"choice","prompt":"{今|いま}、{電車|でんしゃ}の【なか】です。","choices":["中","日","口"],"correctIndex":0},
+        {"id":"p64-1-4","type":"choice","prompt":"{毎日|まいにち}、八{時|じ}にうちを【でます】。","choices":["山ます","上ます","出ます"],"correctIndex":2},
+        {"id":"p64-1-5","type":"choice","prompt":"オフィスの【した】に{駅|えき}があります。","choices":["下","中","本"],"correctIndex":0},
+        {"id":"p64-1-6","type":"choice","prompt":"{円|えん}が【あがり】ました。","choices":["下がり","上がり","大がり"],"correctIndex":1}
+      ]
+    },
+    {
+      "id": "p64-2",
+      "page": 64,
+      "title": "Write the kanji",
+      "instruction": "Replace each underlined part with its kanji spelling.",
+      "questions": [
+        {"id":"p64-2-1","type":"kanji","prompt":"あと【じゅっ】{分|ぷん}です。","answers":[["十"]],"readings":[["じゅっ","じゅう","じっ","とお"]]},
+        {"id":"p64-2-2","type":"kanji","prompt":"【ご】{月|がつ}は、【やす】みがたくさんありますね。","answers":[["五"],["休"]],"readings":[["ご","いつ"],["やす"]]},
+        {"id":"p64-2-3","type":"kanji","prompt":"【すこ】し、【ふと】りました。","answers":[["少"],["太"]],"readings":[["すこ","しょう","すく"],["ふと","たい"]]},
+        {"id":"p64-2-4","type":"kanji","prompt":"【ふた】つ【うえ】に{兄|あに}がいます。","answers":[["二"],["上"]],"readings":[["ふた","に"],["うえ","じょう","あ"]]},
+        {"id":"p64-2-5","type":"kanji","prompt":"{父|ちち}の【からだ】は、【おお】きいです。","answers":[["体"],["大"]],"readings":[["からだ","たい"],["おお","だい","たい"]]},
+        {"id":"p64-2-6","type":"kanji","prompt":"このビルは、とても【ふるい】です。","answers":[["古い"]],"readings":[["ふるい","ふる"]]}
+      ]
+    }
+  ],
   "vocabulary": [
     {
       "id": "v001",
