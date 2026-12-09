@@ -35,6 +35,11 @@ export function SubjectExperience({ chapter, subject }: { chapter: Chapter; subj
           description="Practice the book’s kanji meanings, readings, and sentence exercises."
           count={`${chapter.textbookQuiz.reduce((total, section) => total + section.questions.length, 0)} questions`} />
       )}
+      {vocabulary && chapter.kotobaNottoQuiz && (
+        <ModeCard href={`/chapter/${chapter.id}/study/vocabulary/kotoba-notto-quiz`} num="04" title="Kotoba Notto Quiz" japanese="ことばノート"
+          description="Practice Chapter 6 vocabulary with the textbook’s pictures, sentences, and map of Japan."
+          count={`${chapter.kotobaNottoQuiz.reduce((total, section) => total + section.questions.length, 0)} questions`} />
+      )}
     </div>
     <Link className="back-link" href={`/chapter/${chapter.id}`}><ArrowLeft size={14} /> Back to chapter</Link>
   </main>;

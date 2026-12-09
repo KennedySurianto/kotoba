@@ -3,6 +3,104 @@
   "title": "Chapter 06",
   "titleJapanese": "誘い・好み",
   "description": "Making plans together and comparing preferences.",
+  "kotobaNottoQuiz": [
+    {
+      "id": "p21-sort",
+      "page": 21,
+      "title": "Sort the vocabulary",
+      "instruction": "Choose the group this word belongs to in the textbook exercise.",
+      "questions": [
+        {"id":"p21-sort-1","type":"choice","prompt":"うみ","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":1},
+        {"id":"p21-sort-2","type":"choice","prompt":"かしゅ","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":2},
+        {"id":"p21-sort-3","type":"choice","prompt":"おんせん","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":0},
+        {"id":"p21-sort-4","type":"choice","prompt":"けしき","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":0},
+        {"id":"p21-sort-5","type":"choice","prompt":"ちず","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":0},
+        {"id":"p21-sort-6","type":"choice","prompt":"みずぎ","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":1},
+        {"id":"p21-sort-7","type":"choice","prompt":"コンサート","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":2},
+        {"id":"p21-sort-8","type":"choice","prompt":"チケット","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":2},
+        {"id":"p21-sort-9","type":"choice","prompt":"ドライブ","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":0},
+        {"id":"p21-sort-10","type":"choice","prompt":"カラオケ","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":2},
+        {"id":"p21-sort-11","type":"choice","prompt":"ツアー","choices":["旅行（りょこう）","水泳（すいえい）","音楽（おんがく）"],"correctIndex":0}
+      ]
+    },
+    {
+      "id": "p22-pictures",
+      "page": 22,
+      "title": "Name the picture",
+      "instruction": "Type the Japanese word in kana or romaji.",
+      "questions": [
+        {"id":"p22-pictures-1","type":"reading","prompt":"【名前】","answers":[["やきゅう","野球"]],"image":{"src":"/textbook/chapter-06/picture-1.webp","alt":"A batter swings at a stitched ball over home plate.","width":640,"height":640}},
+        {"id":"p22-pictures-2","type":"reading","prompt":"【名前】","answers":[["えいがかん","映画館"]],"image":{"src":"/textbook/chapter-06/picture-2.webp","alt":"A building with a film reel above the entrance and movie posters beside the doors.","width":640,"height":640}},
+        {"id":"p22-pictures-3","type":"reading","prompt":"【名前】","answers":[["ちかてつ","地下鉄"]],"image":{"src":"/textbook/chapter-06/picture-3.webp","alt":"A passenger train stopped at a platform in an underground tunnel.","width":640,"height":640}},
+        {"id":"p22-pictures-4","type":"reading","prompt":"【名前】","answers":[["ラーメン","らーめん"]],"image":{"src":"/textbook/chapter-06/picture-4.webp","alt":"A bowl of noodles in broth with a sliced egg, seaweed, and chopsticks.","width":640,"height":640}}
+      ]
+    },
+    {
+      "id": "p22-time",
+      "page": 22,
+      "title": "Complete the time words",
+      "instruction": "Complete the timeline in hiragana. You can type in romaji.",
+      "questions": [
+        {"id":"p22-time-week","type":"reading","prompt":"せんしゅう → 【今】 → 【次】","answers":[["こんしゅう"],["らいしゅう"]]},
+        {"id":"p22-time-month","type":"reading","prompt":"せんげつ → 【今】 → 【次】","answers":[["こんげつ"],["らいげつ"]]}
+      ]
+    },
+    {
+      "id": "p22-groups",
+      "page": 22,
+      "title": "Name the group",
+      "instruction": "Type the Japanese name for the group in kana or romaji.",
+      "questions": [
+        {"id":"p22-groups-1","type":"reading","prompt":"{水|みず}・ジュース・ワイン\n【グループ】","answers":[["のみもの","飲み物"]]},
+        {"id":"p22-groups-2","type":"reading","prompt":"パン・{卵|たまご}・イチゴ\n【グループ】","answers":[["たべもの","食べ物"]]},
+        {"id":"p22-groups-3","type":"reading","prompt":"{春|はる}・{夏|なつ}・{秋|あき}・{冬|ふゆ}\n【グループ】","answers":[["きせつ","季節"]]}
+      ]
+    },
+    {
+      "id": "p23-choice",
+      "page": 23,
+      "title": "Choose the right word",
+      "instruction": "Choose the word that fits each blank.",
+      "questions": [
+        {"id":"p23-choice-1","type":"choice","prompt":"この{居酒屋|いざかや}は{駅|えき}から【＿＿】です。","choices":["はやい","ちかい"],"correctIndex":1},
+        {"id":"p23-choice-2","type":"choice","prompt":"この{公園|こうえん}はとても【＿＿】です。","choices":["ひろい","やすい"],"correctIndex":0},
+        {"id":"p23-choice-3","type":"choice","prompt":"{明日|あした}、{横浜|よこはま}でサッカーの【＿＿】があります。","choices":["ようじ","しあい"],"correctIndex":1},
+        {"id":"p23-choice-4","type":"choice","prompt":"デパートの【＿＿】に{行|い}きました。","choices":["コース","セール"],"correctIndex":1},
+        {"id":"p23-choice-5","type":"choice","prompt":"{野球|やきゅう}を【＿＿】。","choices":["します","あそびます"],"correctIndex":0},
+        {"id":"p23-choice-6","type":"choice","prompt":"A：{明日|あした}、{映画|えいが}に{行|い}きませんか。\nB：すみません。{明日|あした}は{友達|ともだち}と【＿＿】がありますから……。\nA：そうですか。じゃ、また{今度|こんど}。","choices":["やくそく","ようじ"],"correctIndex":0},
+        {"id":"p23-choice-7","type":"word-bank","prompt":"A：ご{飯|はん}とパンと【＿＿】が{好|す}きですか。\nB：【＿＿】{好|す}きです。","choices":["どちら","どちらも"],"answers":["どちら","どちらも"]}
+      ]
+    },
+    {
+      "id": "p23-zehi",
+      "page": 23,
+      "title": "Using ぜひ",
+      "instruction": "Choose the exchange that uses ぜひ correctly in context.",
+      "questions": [
+        {"id":"p23-zehi-1","type":"choice","prompt":"「ぜひ」の使い方","choices":["一緒にお祭りに行きませんか。\nぜひ行きたいです。","タイは今、暑いですか。\nはい、ぜひ暑いです。","子どももチケットを買いますか。\nはい、ぜひ買います。"],"correctIndex":0}
+      ]
+    },
+    {
+      "id": "p23-passage",
+      "page": 23,
+      "title": "Complete the passage",
+      "instruction": "Choose a word from the bank for each blank.",
+      "questions": [
+        {"id":"p23-passage-1","type":"word-bank","prompt":"{週末|しゅうまつ}、{友達|ともだち}と【＿＿】{渋谷|しぶや}へ{遊|あそ}びに{行|い}きました。\nパクさんはアルバイトがありましたから、{来|き}ませんでした。【＿＿】でした。\n{私|わたし}たちは{渋谷|しぶや}で{買|か}い{物|もの}をしました。それから、【＿＿】に{行|い}きました。とてもおいしかったです。【＿＿】{行|い}きたいです。","choices":["たべほうだい","ざんねん","またこんど","いっしょに"],"answers":["いっしょに","ざんねん","たべほうだい","またこんど"]}
+      ]
+    },
+    {
+      "id": "p24-map",
+      "page": 24,
+      "title": "Find the place in Japan",
+      "instruction": "Use the numbered map and the clue to type the Japanese place name.",
+      "questions": [
+        {"id":"p24-map-1","type":"reading","prompt":"① {冬|ふゆ}、とても{寒|さむ}いです。\n【地名】","answers":[["ほっかいどう","北海道"]],"image":{"src":"/textbook/chapter-06/japan-map.webp","alt":"Map of Japan. Marker 1 is on the northernmost of the four main islands.","width":860,"height":740}},
+        {"id":"p24-map-2","type":"reading","prompt":"② {人|ひと}が{多|おお}いです。にぎやかです。\n【地名】","answers":[["とうきょう","東京"]],"image":{"src":"/textbook/chapter-06/japan-map.webp","alt":"Map of Japan. Marker 2 is on the east coast of the largest island, near a bay.","width":860,"height":740}},
+        {"id":"p24-map-3","type":"reading","prompt":"③ {古|ふる}いお{寺|てら}が{多|おお}いです。\n【地名】","answers":[["きょうと","京都"]],"image":{"src":"/textbook/chapter-06/japan-map.webp","alt":"Map of Japan. Marker 3 is inland, west of marker 2, on the same island.","width":860,"height":740}}
+      ]
+    }
+  ],
   "vocabulary": [
     { "id": "v001", "japanese": "ソース", "reading": "そーす", "meanings": ["Sauce"], "acceptedMeanings": ["condiment"], "acceptedReadings": ["そーす"], "category": "Introduction" },
     { "id": "v002", "japanese": "ピザ", "reading": "ぴざ", "meanings": ["Pizza"], "acceptedReadings": ["ぴざ"], "category": "Introduction" },

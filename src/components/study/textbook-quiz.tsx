@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
@@ -13,8 +14,10 @@ import { playUiSound } from "@/lib/ui-sound";
 type Exercise = { section: TextbookSection; question: TextbookQuestion };
 type CheckedAnswer = Record<string, boolean[]>;
 
-export function TextbookQuiz({ chapterId, sections, japaneseCandidates }: {
+export function TextbookQuiz({ chapterId, subject, title, sections, japaneseCandidates }: {
   chapterId: string;
+  subject: "kanji" | "vocabulary";
+  title: string;
   sections: TextbookSection[];
   japaneseCandidates: JapaneseInputCandidate[];
 }) {
@@ -38,13 +41,14 @@ export function TextbookQuiz({ chapterId, sections, japaneseCandidates }: {
   }
 
   const missed = entry ? [] : run.filter(({ question }) => !results[question.id]?.every(Boolean));
-  const subjectPath = `/chapter/${chapterId}/kanji`;
+  const subjectPath = `/chapter/${chapterId}/${subject}`;
+  const subjectLabel = subject === "kanji" ? "Kanji" : "Vocabulary";
 
   return (
-    <main className="study-shell focus-mode textbook-quiz">
+    <main className="study-shell focus-mode textbook-quiz" data-subject={subject} aria-label={title}>
       <div className="study-topline">
-        <Link href={subjectPath} className="study-exit"><ArrowLeft size={15} /><span>Chapter {chapterId} <i>/</i> Kanji</span></Link>
-        <span className="study-mode-label">TEXTBOOK QUIZ</span>
+        <Link href={subjectPath} className="study-exit"><ArrowLeft size={15} /><span>Chapter {chapterId} <i>/</i> {subjectLabel}</span></Link>
+        <span className="study-mode-label">{title.toUpperCase()}</span>
         <span className="study-mode-right"><Link href={subjectPath}>EXIT <span>x</span></Link></span>
       </div>
       {entry ? (
@@ -60,7 +64,7 @@ export function TextbookQuiz({ chapterId, sections, japaneseCandidates }: {
         </>
       ) : (
         <section className="results-view" aria-labelledby="textbook-results-title">
-          <h1 id="textbook-results-title">Textbook Quiz <em>results</em></h1>
+          <h1 id="textbook-results-title">{title} <em>results</em></h1>
           <p className="results-copy">{run.length - missed.length} of {run.length} correct</p>
           <ul className="textbook-section-scores">
             {sections.map((section) => {
@@ -98,9 +102,10 @@ function addTextbookCandidates(exercises: Exercise[], chapterCandidates: Japanes
 
 function TextbookPrompt({ prompt }: { prompt: string }) {
   const parts = prompt.split(/(【[^】]+】|\{[^{}|]+\|[^{}]+\})/gu);
+  const isWord = parts.length === 1 && prompt.length <= 10;
   let blank = 0;
   return (
-    <p className={parts.length === 1 ? "prompt-japanese textbook-word" : "textbook-sentence"} lang="ja">
+    <p className={isWord ? "prompt-japanese textbook-word" : "textbook-sentence"} lang="ja">
       {parts.map((part, index) => {
         if (part.startsWith("【")) return <span className="textbook-target" key={index}><u>{part.slice(1, -1)}</u><sup>{++blank}</sup></span>;
         if (part.startsWith("{")) {
@@ -131,6 +136,7 @@ function QuestionCard({ entry, candidates, verdict, onCheck, onNext, last }: {
   last: boolean;
 }) {
   const { question, section } = entry;
+  const { image } = question;
   const [answers, setAnswers] = useState(() => Array<string>(question.type === "choice" ? 1 : question.answers.length).fill(""));
   const [choiceOrder, setChoiceOrder] = useState<number[]>([]);
   const form = useRef<HTMLFormElement>(null);
@@ -153,7 +159,7 @@ function QuestionCard({ entry, candidates, verdict, onCheck, onNext, last }: {
     if (verdict) {
       nextButton.current?.focus();
     } else {
-      form.current?.querySelector<HTMLInputElement>("input")?.focus();
+      form.current?.querySelector<HTMLElement>("input, select")?.focus();
     }
   }, [choiceOrder, verdict]);
 
@@ -167,11 +173,17 @@ function QuestionCard({ entry, candidates, verdict, onCheck, onNext, last }: {
     check(answers);
   }
 
+  function setAnswer(index: number, value: string) {
+    setAnswers((previous) => previous.map((answer, position) => position === index ? value : answer));
+  }
+
   const correct = verdict?.every(Boolean);
   return (
     <section className="study-card-stage textbook-card" aria-labelledby="textbook-question-heading">
       <div className="study-context"><span>PAGE {section.page}</span><span>QUESTION {section.questions.indexOf(question) + 1} / {section.questions.length}</span></div>
       <div className="study-prompt textbook-prompt">
+        {image && <Image src={image.src} alt={image.alt} width={image.width} height={image.height}
+          className="textbook-illustration" sizes="(max-width: 480px) 80vw, 340px" />}
         <TextbookPrompt prompt={question.prompt} />
         <h1 id="textbook-question-heading" className="prompt-meaning">{section.title}</h1>
         <p className="textbook-instruction">{section.instruction}</p>
@@ -200,12 +212,33 @@ function QuestionCard({ entry, candidates, verdict, onCheck, onNext, last }: {
               );
             })}
           </fieldset>
+        ) : question.type === "word-bank" ? (
+          <fieldset className="textbook-word-bank">
+            <legend className="textbook-sr-only">Word bank</legend>
+            <ul lang="ja" aria-label="Available words">
+              {question.choices.map((word) => <li key={word}>{word}</li>)}
+            </ul>
+            <div className="textbook-fields">
+              {question.answers.map((expected, index) => (
+                <div className="textbook-field" key={index}>
+                  <label htmlFor={`${question.id}-answer-${index}`} lang="en">Blank {index + 1}</label>
+                  <select id={`${question.id}-answer-${index}`} value={answers[index]} disabled={Boolean(verdict)}
+                    lang="ja" className={verdict ? verdict[index] ? "input-correct" : "input-wrong" : undefined}
+                    onChange={(event) => setAnswer(index, event.target.value)}>
+                    <option value="" lang="en">Choose a word</option>
+                    {question.choices.map((word) => <option key={word} value={word}>{word}</option>)}
+                  </select>
+                  <AnswerFeedback correct={verdict?.[index]} expected={expected} />
+                </div>
+              ))}
+            </div>
+          </fieldset>
         ) : (
           <div className="textbook-fields">
             {question.answers.map((accepted, index) => (
               <AnswerField key={index} id={`${question.id}-answer-${index}`} type={question.type}
                 label={question.type === "meaning" ? "English meaning" : `${index + 1}. ${targets[index]}`}
-                answer={answers[index]} onChange={(value) => setAnswers((previous) => previous.map((answer, i) => i === index ? value : answer))}
+                answer={answers[index]} onChange={(value) => setAnswer(index, value)}
                 candidates={candidates} correct={verdict?.[index]} expected={accepted[0]} />
             ))}
           </div>
@@ -277,7 +310,12 @@ function AnswerField({ id, type, label, answer, onChange, candidates, correct, e
           ))}
         </div>
       )}
-      {checked && <small className={`textbook-field-feedback ${correct ? "is-correct" : "is-incorrect"}`}>{correct ? "Correct" : <>Expected <strong lang={type === "meaning" ? "en" : "ja"}>{expected}</strong></>}</small>}
+      <AnswerFeedback correct={correct} expected={expected} language={type === "meaning" ? "en" : "ja"} />
     </div>
   );
+}
+
+function AnswerFeedback({ correct, expected, language = "ja" }: { correct?: boolean; expected: string; language?: "en" | "ja" }) {
+  if (correct === undefined) return null;
+  return <small className={`textbook-field-feedback ${correct ? "is-correct" : "is-incorrect"}`}>{correct ? "Correct" : <>Expected <strong lang={language}>{expected}</strong></>}</small>;
 }

@@ -1,24 +1,37 @@
 import { z } from "zod";
 
 const text = z.string().min(1);
-const base = z.object({ id: text, prompt: text });
+const positiveInteger = z.number().int().positive();
+const base = z.object({
+  id: text,
+  prompt: text,
+  image: z.object({
+    src: z.string().startsWith("/textbook/"),
+    alt: text,
+    width: positiveInteger,
+    height: positiveInteger,
+  }).optional(),
+});
+const choices = z.array(text).min(2).refine((items) => new Set(items).size === items.length, "Choices must be unique.");
 const answers = z.array(z.array(text).min(1)).min(1);
 
 const question = z.discriminatedUnion("type", [
-  base.extend({ type: z.literal("choice"), choices: z.array(text).min(2), correctIndex: z.number().int().nonnegative() }),
+  base.extend({ type: z.literal("choice"), choices, correctIndex: z.number().int().nonnegative() }),
+  base.extend({ type: z.literal("word-bank"), choices, answers: z.array(text).min(1) }),
   base.extend({ type: z.literal("meaning"), answers }),
   base.extend({ type: z.literal("reading"), answers }),
   base.extend({ type: z.literal("kanji"), answers, readings: z.array(z.array(text).min(1)).min(1) }),
 ]).refine((item) => {
-  if (item.type === "choice") return item.correctIndex < item.choices.length && new Set(item.choices).size === item.choices.length;
+  if (item.type === "choice") return item.correctIndex < item.choices.length;
   if (item.type === "meaning") return item.answers.length === 1;
   if (item.answers.length !== Array.from(item.prompt.matchAll(/【[^】]+】/gu)).length) return false;
+  if (item.type === "word-bank") return item.answers.every((answer) => item.choices.includes(answer));
   return item.type !== "kanji" || item.readings.length === item.answers.length;
 }, "Exercise answers must match the choices or answer blanks.");
 
 export const TextbookQuizSchema = z.array(z.object({
   id: text,
-  page: z.number().int().positive(),
+  page: positiveInteger,
   title: text,
   instruction: text,
   questions: z.array(question).min(1),

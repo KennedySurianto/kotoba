@@ -376,6 +376,9 @@ html[data-theme="dark"] .method-note{color:#aaa89f}
 .textbook-choice { justify-content:flex-start; min-height:48px; }
 .textbook-choice span { flex:1; font:14px var(--sans); }
 .textbook-choice span[lang="ja"] { font:18px var(--jp); }
+.textbook-quiz[data-subject="vocabulary"] .textbook-sentence { font-size:clamp(19px,5vw,30px); white-space:pre-line; }
+.textbook-quiz[data-subject="vocabulary"] .textbook-choice span { white-space:pre-line; }
+.textbook-illustration { width:min(100%,340px); height:auto; max-height:290px; object-fit:contain; margin-bottom:12px; }
 .textbook-choice input { margin:0; accent-color:var(--red); }
 .textbook-choice:has(:focus-visible), .textbook-choice:has(:checked) { border-color:var(--red); }
 .textbook-choice.feedback-correct { border-color:#54816c; }
@@ -385,6 +388,13 @@ html[data-theme="dark"] .method-note{color:#aaa89f}
 .textbook-field:only-child { grid-column:1 / -1; }
 .textbook-field label { display:block; margin-bottom:6px; font:12px var(--jp); }
 .textbook-field label[lang="en"] { font:11px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+.textbook-word-bank { min-width:0; margin:0; padding:0; border:0; }
+.textbook-word-bank ul { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:0; list-style:none; }
+.textbook-word-bank li { padding:5px 10px; border:1px solid var(--line); font:15px var(--jp); }
+.textbook-word-bank select { width:100%; min-height:48px; padding:8px 12px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:16px var(--jp); }
+.textbook-word-bank select.input-correct { border-color:#71917d; }
+.textbook-word-bank select.input-wrong { border-color:var(--red); }
+.textbook-word-bank select:disabled { opacity:1; }
 .textbook-field-feedback { display:block; margin-top:6px; font:12px var(--sans); }
 .textbook-field-feedback.is-incorrect { color:var(--red); }
 .textbook-kanji-field { position:relative; --candidate-row-height:44px; --candidate-panel-height:calc(3 * var(--candidate-row-height) + 1px); }
@@ -396,6 +406,10 @@ html[data-theme="dark"] .method-note{color:#aaa89f}
 .textbook-section-scores li { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding:10px 0; }
 .textbook-section-scores strong { white-space:nowrap; }
 .textbook-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+@media (max-width:900px) {
+  .textbook-quiz[data-subject="vocabulary"] .study-mode-label { display:block; order:1; width:100%; margin:0 0 6px; }
+}
 
 @media (max-width:640px) {
   .textbook-fields { grid-template-columns:minmax(0,1fr); }

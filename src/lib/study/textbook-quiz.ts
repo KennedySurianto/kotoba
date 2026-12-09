@@ -7,6 +7,7 @@ export function textbookTargets(prompt: string) {
 
 export function gradeTextbookQuestion(question: TextbookQuestion, answers: string[]) {
   if (question.type === "choice") return [answers[0] === String(question.correctIndex)];
+  if (question.type === "word-bank") return question.answers.map((expected, index) => answers[index] === expected);
 
   return question.answers.map((accepted, index) => {
     const answer = answers[index] ?? "";
