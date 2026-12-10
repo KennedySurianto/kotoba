@@ -40,6 +40,11 @@ export function SubjectExperience({ chapter, subject }: { chapter: Chapter; subj
           description="Practice Chapter 6 vocabulary with the textbook’s pictures, sentences, and map of Japan."
           count={`${chapter.kotobaNottoQuiz.reduce((total, section) => total + section.questions.length, 0)} questions`} />
       )}
+      {vocabulary && chapter.bunpouNottoQuiz && (
+        <ModeCard href={`/chapter/${chapter.id}/study/vocabulary/bunpou-notto-quiz`} num={chapter.kotobaNottoQuiz ? "05" : "04"} title="Bunpou Notto Quiz" japanese="文法ノート"
+          description="Complete the textbook’s dialogues and practice invitations, comparisons, and particles."
+          count={`${chapter.bunpouNottoQuiz.reduce((total, section) => total + section.questions.length, 0)} questions`} />
+      )}
     </div>
     <Link className="back-link" href={`/chapter/${chapter.id}`}><ArrowLeft size={14} /> Back to chapter</Link>
   </main>;

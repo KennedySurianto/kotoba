@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { QuizDropdown } from "@/components/study/quiz-dropdown";
 import type { TextbookQuestion, TextbookSection } from "@/lib/chapters/textbook-quiz-schema";
 import { normalizeReading } from "@/lib/japanese";
 import { convertJapaneseInput } from "@/lib/japanese/input";
@@ -137,8 +138,13 @@ function QuestionCard({ entry, candidates, verdict, onCheck, onNext, last }: {
 }) {
   const { question, section } = entry;
   const { image } = question;
-  const [answers, setAnswers] = useState(() => Array<string>(question.type === "choice" ? 1 : question.answers.length).fill(""));
+  const [answers, setAnswers] = useState(() => {
+    if (question.type === "choice") return [""];
+    const blanks = question.type === "grammar" ? question.blanks : question.answers;
+    return blanks.map(() => "");
+  });
   const [choiceOrder, setChoiceOrder] = useState<number[]>([]);
+  const card = useRef<HTMLElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
   const targets = textbookTargets(question.prompt);
@@ -158,10 +164,15 @@ function QuestionCard({ entry, candidates, verdict, onCheck, onNext, last }: {
   useEffect(() => {
     if (verdict) {
       nextButton.current?.focus();
-    } else {
-      form.current?.querySelector<HTMLElement>("input, select")?.focus();
+      return;
     }
-  }, [choiceOrder, verdict]);
+    if (question.type === "grammar") {
+      card.current?.focus({ preventScroll: true });
+      if (card.current && card.current.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    form.current?.querySelector<HTMLElement>("input, [role='combobox']")?.focus();
+  }, [choiceOrder, question.type, verdict]);
 
   function check(values: string[]) {
     if (verdict || values.some((answer) => !answer.trim())) return;
@@ -179,11 +190,14 @@ function QuestionCard({ entry, candidates, verdict, onCheck, onNext, last }: {
 
   const correct = verdict?.every(Boolean);
   return (
-    <section className="study-card-stage textbook-card" aria-labelledby="textbook-question-heading">
+    <section ref={card} tabIndex={question.type === "grammar" ? -1 : undefined}
+      className="study-card-stage textbook-card" aria-labelledby="textbook-question-heading">
       <div className="study-context"><span>PAGE {section.page}</span><span>QUESTION {section.questions.indexOf(question) + 1} / {section.questions.length}</span></div>
       <div className="study-prompt textbook-prompt">
         {image && <Image src={image.src} alt={image.alt} width={image.width} height={image.height}
-          className="textbook-illustration" sizes="(max-width: 480px) 80vw, 340px" />}
+          className={question.type === "grammar" ? "textbook-illustration textbook-panel" : "textbook-illustration"}
+          sizes={question.type === "grammar" ? "(max-width: 320px) 80vw, 260px" : "(max-width: 480px) 80vw, 340px"} />}
+        {question.cue && <p className="textbook-cue">{question.cue}</p>}
         <TextbookPrompt prompt={question.prompt} />
         <h1 id="textbook-question-heading" className="prompt-meaning">{section.title}</h1>
         <p className="textbook-instruction">{section.instruction}</p>
@@ -220,19 +234,28 @@ function QuestionCard({ entry, candidates, verdict, onCheck, onNext, last }: {
             </ul>
             <div className="textbook-fields">
               {question.answers.map((expected, index) => (
-                <div className="textbook-field" key={index}>
-                  <label htmlFor={`${question.id}-answer-${index}`} lang="en">Blank {index + 1}</label>
-                  <select id={`${question.id}-answer-${index}`} value={answers[index]} disabled={Boolean(verdict)}
-                    lang="ja" className={verdict ? verdict[index] ? "input-correct" : "input-wrong" : undefined}
-                    onChange={(event) => setAnswer(index, event.target.value)}>
-                    <option value="" lang="en">Choose a word</option>
-                    {question.choices.map((word) => <option key={word} value={word}>{word}</option>)}
-                  </select>
-                  <AnswerFeedback correct={verdict?.[index]} expected={expected} />
-                </div>
+                <AnswerSelect key={index} id={`${question.id}-answer-${index}`} label={`Blank ${index + 1}`}
+                  answer={answers[index]} onChange={(value) => setAnswer(index, value)} options={question.choices}
+                  placeholder="Choose a word" correct={verdict?.[index]} expected={expected} />
               ))}
             </div>
           </fieldset>
+        ) : question.type === "grammar" ? (
+          <div className="textbook-fields">
+            {question.blanks.map((blank, index) => {
+              const field = {
+                id: `${question.id}-answer-${index}`,
+                label: `Blank ${index + 1}`,
+                answer: answers[index],
+                onChange: (value: string) => setAnswer(index, value),
+                correct: verdict?.[index],
+                expected: blank.answers[0],
+              };
+              return blank.choices
+                ? <AnswerSelect key={index} {...field} options={blank.choices} />
+                : <AnswerField key={index} {...field} type="grammar" candidates={candidates} />;
+            })}
+          </div>
         ) : (
           <div className="textbook-fields">
             {question.answers.map((accepted, index) => (
@@ -256,15 +279,35 @@ function QuestionCard({ entry, candidates, verdict, onCheck, onNext, last }: {
   );
 }
 
-function AnswerField({ id, type, label, answer, onChange, candidates, correct, expected }: {
+type AnswerControlProps = {
   id: string;
-  type: "meaning" | "reading" | "kanji";
   label: string;
   answer: string;
   onChange: (answer: string) => void;
-  candidates: JapaneseInputCandidate[];
   correct?: boolean;
   expected: string;
+};
+
+function AnswerSelect({ id, label, answer, onChange, options, correct, expected, placeholder = "Choose an answer" }: AnswerControlProps & {
+  options: string[];
+  placeholder?: string;
+}) {
+  const optionLabel = (option: string) => option === "×" ? "× (no particle)" : option;
+  const labelId = `${id}-label`;
+
+  return (
+    <div className="textbook-field">
+      <label id={labelId} htmlFor={id} lang="en">{label}</label>
+      <QuizDropdown id={id} labelId={labelId} value={answer} placeholder={placeholder} onChange={onChange} correct={correct}
+        options={options.map((value) => ({ value, label: optionLabel(value), lang: value === "×" ? "en" : "ja" }))} />
+      <AnswerFeedback correct={correct} expected={optionLabel(expected)} language={expected === "×" ? "en" : "ja"} />
+    </div>
+  );
+}
+
+function AnswerField({ id, type, label, answer, onChange, candidates, correct, expected }: AnswerControlProps & {
+  type: "meaning" | "reading" | "kanji" | "grammar";
+  candidates: JapaneseInputCandidate[];
 }) {
   const [fieldFocused, setFieldFocused] = useState(false);
   const composing = useRef(false);
@@ -293,11 +336,11 @@ function AnswerField({ id, type, label, answer, onChange, candidates, correct, e
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFieldFocused(false);
       }}>
-      <label htmlFor={id} lang={type === "meaning" ? "en" : "ja"}>{label}</label>
+      <label htmlFor={id} lang={type === "meaning" || type === "grammar" ? "en" : "ja"}>{label}</label>
       <div className={`answer-input-wrap${checked ? correct ? " input-correct" : " input-wrong" : ""}`}>
         <input id={id} ref={input} value={answer} readOnly={checked} lang={type === "meaning" ? "en" : "ja"}
           spellCheck={false} autoCapitalize="off" autoComplete="off"
-          placeholder={type === "meaning" ? "Type the meaning" : type === "reading" ? "Type the reading" : "Type kanji or its reading"}
+          placeholder={type === "meaning" ? "Type the meaning" : type === "reading" ? "Type the reading" : type === "grammar" ? "Type the answer" : "Type kanji or its reading"}
           onCompositionStart={() => { composing.current = true; }}
           onCompositionEnd={(event) => { composing.current = false; update(event.currentTarget); }}
           onKeyDown={(event) => { if (event.key === "Enter" && (composing.current || event.nativeEvent.isComposing)) event.preventDefault(); }}

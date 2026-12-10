@@ -10,6 +10,7 @@ export async function generateStaticParams() {
     const modes = ["learn", "flashcards", "quiz"];
     if (subject === "kanji" && chapter.textbookQuiz) modes.push("textbook-quiz");
     if (subject === "vocabulary" && chapter.kotobaNottoQuiz) modes.push("kotoba-notto-quiz");
+    if (subject === "vocabulary" && chapter.bunpouNottoQuiz) modes.push("bunpou-notto-quiz");
     return modes.map((mode) => ({ chapterId: chapter.id, subject, mode }));
   }));
 }
@@ -28,6 +29,10 @@ export default async function StudyPage({ params }: { params: Promise<{ chapterI
   if (mode === "kotoba-notto-quiz") {
     if (subject !== "vocabulary" || !chapter.kotobaNottoQuiz) notFound();
     return <TextbookQuiz chapterId={chapterId} subject={subject} title="Kotoba Notto Quiz" sections={chapter.kotobaNottoQuiz} japaneseCandidates={japaneseInputCandidates(chapters)} />;
+  }
+  if (mode === "bunpou-notto-quiz") {
+    if (subject !== "vocabulary" || !chapter.bunpouNottoQuiz) notFound();
+    return <TextbookQuiz chapterId={chapterId} subject={subject} title="Bunpou Notto Quiz" sections={chapter.bunpouNottoQuiz} japaneseCandidates={japaneseInputCandidates(chapters)} />;
   }
   if (mode !== "learn" && mode !== "flashcards" && mode !== "quiz") notFound();
   if (subject === "kanji" && chapter.kanji.length === 0) redirect(`/chapter/${chapter.id}`);

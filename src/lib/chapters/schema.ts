@@ -36,6 +36,7 @@ export const ChapterSchema = z.object({
   kanji: z.array(KanjiSchema),
   textbookQuiz: TextbookQuizSchema.optional(),
   kotobaNottoQuiz: TextbookQuizSchema.optional(),
+  bunpouNottoQuiz: TextbookQuizSchema.optional(),
 });
 
 export type Vocabulary = z.infer<typeof VocabularySchema>;
