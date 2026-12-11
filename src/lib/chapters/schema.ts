@@ -37,6 +37,7 @@ export const ChapterSchema = z.object({
   textbookQuiz: TextbookQuizSchema.optional(),
   kotobaNottoQuiz: TextbookQuizSchema.optional(),
   bunpouNottoQuiz: TextbookQuizSchema.optional(),
+  teFormQuiz: TextbookQuizSchema.optional(),
 });
 
 export type Vocabulary = z.infer<typeof VocabularySchema>;

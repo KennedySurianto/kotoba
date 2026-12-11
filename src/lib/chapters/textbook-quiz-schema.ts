@@ -25,12 +25,14 @@ const question = z.discriminatedUnion("type", [
   base.extend({ type: z.literal("choice"), choices, correctIndex: z.number().int().nonnegative() }),
   base.extend({ type: z.literal("word-bank"), choices, answers: z.array(text).min(1) }),
   base.extend({ type: z.literal("grammar"), blanks: z.array(grammarBlank).min(1) }),
+  base.extend({ type: z.literal("conjugation"), answers: acceptedAnswers }),
   base.extend({ type: z.literal("meaning"), answers }),
   base.extend({ type: z.literal("reading"), answers }),
   base.extend({ type: z.literal("kanji"), answers, readings: z.array(z.array(text).min(1)).min(1) }),
 ]).refine((item) => {
   if (item.type === "choice") return item.correctIndex < item.choices.length;
   if (item.type === "meaning") return item.answers.length === 1;
+  if (item.type === "conjugation") return true;
   const targetCount = Array.from(item.prompt.matchAll(/【[^】]+】/gu)).length;
   if (item.type === "grammar") return item.blanks.length === targetCount;
   if (item.answers.length !== targetCount) return false;

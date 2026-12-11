@@ -4,12 +4,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, RotateCcw, Shuffle, Volume2, X } from "lucide-react";
+import { JapaneseInputModes } from "@/components/study/japanese-input-modes";
+import { KanjiSuggestions } from "@/components/study/kanji-suggestions";
+import { SmartShuffleOptions } from "@/components/study/smart-shuffle-options";
 import { convertJapaneseInput, type JapaneseInputMode } from "@/lib/japanese/input";
 import { matchesKanjiAnswer, matchesMeaning, matchesReading, normalizeReading, romaji } from "@/lib/japanese";
 import { playUiSound } from "@/lib/ui-sound";
 import { loadProgress, recordAnswer, recordCompletedQuiz, recordCorrectQuizAnswer, setDifficult, type ProgressStore } from "@/lib/storage/progress";
 import { canonicalQuizHref, getQuizSession, removeQuizSession, saveQuizSession, type SavedQuizSession } from "@/lib/storage/quiz-sessions";
 import { recordStudyActivity } from "@/lib/storage/study-activity";
+import { smartShuffleItems } from "@/lib/study/smart-shuffle";
 import type { JapaneseInputCandidate, StudyItem } from "@/lib/study/types";
 
 type Mode = "learn" | "flashcards" | "quiz";
@@ -157,20 +161,6 @@ function expandVocabularyAlternatives(items: StudyItem[]) {
       };
     });
   });
-}
-
-function smartShuffleItems(items: StudyItem[], progress: ProgressStore) {
-  const now = Date.now();
-  return items
-    .map((item) => {
-      const card = progress.cards[item.key];
-      const isDue = Boolean(card?.nextReview && new Date(card.nextReview).getTime() <= now);
-      const missedRate = card ? card.incorrect / (card.correct + 1) : 0;
-      const priority = (card?.difficult ? 10 : 0) + missedRate * 4 + (isDue ? 3 : 0);
-      return { item, rank: priority + Math.random() * 0.8 };
-    })
-    .sort((a, b) => b.rank - a.rank)
-    .map(({ item }) => item);
 }
 
 export function StudySession({ chapterId, chapterTitle, subject, mode, initialItems, japaneseCandidates }: { chapterId: string; chapterTitle: string; subject: "vocabulary" | "kanji"; mode: Mode; initialItems: StudyItem[]; japaneseCandidates: JapaneseInputCandidate[] }) {
@@ -481,7 +471,7 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
   };
   const startQuiz = () => {
     if (!items.length) return;
-    if (smartShuffle) setItems(smartShuffleItems(items, progress));
+    if (smartShuffle) setItems(smartShuffleItems(items, progress.cards, (item) => item.key));
     setQuizRunId(createQuizRunId());
     setQuizSessionStatus("ready");
   };
@@ -514,11 +504,7 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
           {vocabularyDirection === "english-to-japanese" && <Check size={15} aria-hidden="true" />}
         </button>
       </div>}
-      <fieldset className="quiz-shuffle-options">
-        <legend>Smart Shuffle</legend>
-        <label><input type="radio" name="smart-shuffle" checked={smartShuffle} onChange={() => setSmartShuffle(true)} /> On</label>
-        <label><input type="radio" name="smart-shuffle" checked={!smartShuffle} onChange={() => setSmartShuffle(false)} /> Off</label>
-      </fieldset>
+      <SmartShuffleOptions enabled={smartShuffle} onChange={setSmartShuffle} />
       <div><button type="button" className="button button-dark" onClick={startQuiz}>Start quiz <ArrowRight size={15} /></button></div>
     </section>
   </main>;
@@ -542,9 +528,15 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
             <div className={`answer-input-wrap ${japaneseAnswerField ? "japanese-answer-wrap" : ""} ${checked === null ? "" : vocabularyQuiz ? checked ? "input-correct" : "input-wrong" : current?.acceptedAnswerPairs ? checked ? "input-correct" : "input-wrong" : matchesReading(quizReading(answerReadingOverride ?? answer), current?.acceptedReadings ?? []) ? checked ? "input-correct" : "input-wrong" : "input-wrong"}`}>
               <input ref={inputRef} id="reading-answer" aria-label={vocabularyQuiz ? englishToJapaneseQuiz ? "Japanese word; Hiragana, Katakana, Kanji, or Romaji accepted" : "English meaning" : "Japanese reading; Hiragana, Katakana, or Romaji accepted"} aria-expanded={vocabularyQuiz && kanjiPickerOpen} aria-controls={vocabularyQuiz && kanjiPickerOpen ? "kanji-suggestions" : undefined} autoComplete="off" autoCapitalize="off" spellCheck={vocabularyQuiz && !englishToJapaneseQuiz} lang={vocabularyQuiz && !englishToJapaneseQuiz ? "en" : "ja"} inputMode="text" placeholder={vocabularyQuiz ? englishToJapaneseQuiz ? "Type the Japanese word…" : "Type the meaning…" : `Type ${japaneseInputMode === "hiragana" ? "romaji or hiragana" : "romaji or katakana"}…`} value={answer} onChange={(event) => japaneseAnswerField ? updateReadingAnswer(event.currentTarget) : setAnswer(event.target.value)} onKeyDown={japaneseAnswerField ? handleJapaneseInputKeyDown : undefined} onCompositionStart={() => { composingRef.current = true; }} onCompositionEnd={(event) => { composingRef.current = false; if (japaneseAnswerField) updateReadingAnswer(event.currentTarget); }} disabled={checked !== null} />
               <span>↵</span>
-              {vocabularyQuiz && kanjiPickerOpen && <div id="kanji-suggestions" className="kanji-suggestion-list" role="listbox" aria-label="Kanji suggestions">{kanjiSuggestions.length ? kanjiSuggestions.map((candidate, candidateIndex) => <button type="button" role="option" aria-selected={candidateIndex === activeKanjiCandidate} className={candidateIndex === activeKanjiCandidate ? "is-active" : ""} key={`${candidate.japanese}-${candidate.reading}`} onMouseDown={(event) => event.preventDefault()} onClick={() => chooseKanjiCandidate(candidate)}><strong>{candidate.japanese}</strong><span>{candidate.reading}</span></button>) : <span className="kanji-suggestions-empty">{answer ? "No matching kanji in your study library." : "Type a reading, then choose a suggestion."}</span>}</div>}
+              {vocabularyQuiz && kanjiPickerOpen && (
+                <KanjiSuggestions id="kanji-suggestions" candidates={kanjiSuggestions} activeIndex={activeKanjiCandidate}
+                  onSelect={chooseKanjiCandidate} emptyMessage={answer ? "No matching kanji in your study library." : "Type a reading, then choose a suggestion."} />
+              )}
             </div>
-            {japaneseAnswerField && <div className="japanese-input-modes" aria-label="Japanese input mode"><button type="button" tabIndex={vocabularyQuiz ? undefined : -1} disabled={checked !== null} aria-pressed={japaneseInputMode === "hiragana"} onClick={() => selectJapaneseInputMode("hiragana")}>HIRAGANA <kbd>ALT+1</kbd></button><button type="button" tabIndex={vocabularyQuiz ? undefined : -1} disabled={checked !== null} aria-pressed={japaneseInputMode === "katakana"} onClick={() => selectJapaneseInputMode("katakana")}>KATAKANA <kbd>ALT+2</kbd></button>{vocabularyQuiz && <button type="button" disabled={checked !== null} aria-pressed={japaneseInputMode === "kanji"} onClick={() => selectJapaneseInputMode("kanji")}>KANJI <kbd>ALT+3</kbd></button>}</div>}
+            {japaneseAnswerField && (
+              <JapaneseInputModes modes={vocabularyQuiz ? ["hiragana", "katakana", "kanji"] : ["hiragana", "katakana"]}
+                value={japaneseInputMode} onChange={selectJapaneseInputMode} disabled={checked !== null} tabIndex={vocabularyQuiz ? undefined : -1} />
+            )}
             {!vocabularyQuiz && <div className={`answer-input-wrap meaning-answer-wrap ${checked === null ? "" : current?.acceptedAnswerPairs ? checked ? "input-correct" : "input-wrong" : matchesMeaning(meaningAnswer, current?.meanings ?? [], current?.acceptedMeanings) ? "input-correct" : "input-wrong"}`}>
               <input id="meaning-answer" aria-label="English meaning (Kotoba IME: Alphanumeric)" autoComplete="off" autoCapitalize="off" spellCheck lang="en" inputMode="text" placeholder="Type the English meaning…" value={meaningAnswer} onChange={(event) => setMeaningAnswer(event.target.value)} disabled={checked !== null} />
             </div>}

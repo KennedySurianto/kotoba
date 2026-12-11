@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Layers3 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Layers3, PencilLine } from "lucide-react";
 import type { Chapter } from "@/lib/chapters/schema";
 
 export function ChapterExperience({ chapter }: { chapter: Chapter }) {
@@ -13,7 +13,16 @@ export function ChapterExperience({ chapter }: { chapter: Chapter }) {
       <Link className="subject-card" href={`/chapter/${chapter.id}/vocabulary`}><span className="subject-count">01 / WORDS</span><span className="subject-jp">ことば</span><h2>Vocabulary</h2><p>Build familiarity with the words that make everyday Japanese.</p><span className="subject-card-bottom"><span><BookOpen size={15} /> {chapter.vocabulary.length} entries</span><span className="circle-arrow"><ArrowUpRight size={18} /></span></span></Link>
       {chapter.kanji.length > 0
         ? <Link className="subject-card subject-card-ink" href={`/chapter/${chapter.id}/kanji`}><span className="subject-count">02 / CHARACTERS</span><span className="subject-jp">漢字</span><h2>Kanji</h2><p>Meet each character through its meanings, readings, and words.</p><span className="subject-card-bottom"><span><Layers3 size={15} /> {chapter.kanji.length} characters</span><span className="circle-arrow"><ArrowUpRight size={18} /></span></span></Link>
-        : <div className="subject-card subject-card-ink subject-card-disabled" aria-disabled="true"><span className="subject-count">02 / CHARACTERS</span><span className="subject-jp">漢字</span><h2>Kanji</h2><p>No kanji are available in this chapter yet.</p><span className="subject-card-bottom"><span><Layers3 size={15} /> Coming soon</span></span></div>}
+        : !chapter.teFormQuiz && <div className="subject-card subject-card-ink subject-card-disabled" aria-disabled="true"><span className="subject-count">02 / CHARACTERS</span><span className="subject-jp">漢字</span><h2>Kanji</h2><p>No kanji are available in this chapter yet.</p><span className="subject-card-bottom"><span><Layers3 size={15} /> Coming soon</span></span></div>}
+      {chapter.teFormQuiz && (
+        <Link className="subject-card subject-card-ink" href={`/chapter/${chapter.id}/study/vocabulary/te-form-quiz`}>
+          <span className="subject-count">0{chapter.kanji.length ? 3 : 2} / GRAMMAR</span>
+          <span className="subject-jp" lang="ja">て形</span>
+          <h2>て-form Quiz</h2>
+          <p>Change verbs from ます-form to て-form across three verb groups.</p>
+          <span className="subject-card-bottom"><span><PencilLine size={15} /> {chapter.teFormQuiz.reduce((count, section) => count + section.questions.length, 0)} questions</span><span className="circle-arrow"><ArrowUpRight size={18} /></span></span>
+        </Link>
+      )}
     </div>
     <Link className="back-link" href="/"><ArrowLeft size={14} /> Back to all chapters</Link>
   </main>;

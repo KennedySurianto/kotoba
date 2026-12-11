@@ -155,7 +155,9 @@ export function HomeExperience({ chapters }: { chapters: Chapter[] }) {
       {chapters.length === 0 ? <div className="empty-state"><div className="empty-kanji">頁</div><p className="eyebrow">A BLANK PAGE, FULL OF POSSIBILITY</p><h3>Your first chapter is waiting.</h3><p>Add a numbered JSON file to <code>chapters/</code> to begin your library.</p></div> : <div className="chapter-list">
         {chapters.map((chapter) => {
           const count = chapter.vocabulary.length + chapter.kanji.reduce((sum, item) => sum + item.examples.length, 0);
-          const chapterProgress = Object.entries(progress.cards).filter(([key]) => key.startsWith(`${chapter.id}:`)).map(([, item]) => item);
+          const chapterProgress = Object.entries(progress.cards)
+            .filter(([key]) => key.startsWith(`${chapter.id}:v:`) || key.startsWith(`${chapter.id}:k:`))
+            .map(([, item]) => item);
           const done = chapterProgress.filter((item) => item.mastered).length;
           const pct = count ? Math.round(done / count * 100) : 0;
           return <Link className="chapter-row" href={`/chapter/${chapter.id}`} key={chapter.id}>

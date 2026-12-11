@@ -366,6 +366,7 @@ html[data-theme="dark"] .method-note{color:#aaa89f}
 .textbook-cue { max-width:100%; margin:0 0 14px; color:var(--ink); font:13px/1.6 var(--sans); text-align:center; }
 .textbook-word, .textbook-sentence { max-width:100%; margin:0; text-align:center; overflow-wrap:anywhere; }
 .textbook-word { font-size:clamp(65px,10vw,105px); line-height:1.15; }
+.textbook-word rt { font-size:.34em; letter-spacing:0; }
 .textbook-sentence { font:clamp(25px,5vw,43px)/1.85 var(--jp); }
 .textbook-sentence rt { font-size:.45em; }
 .textbook-target { white-space:nowrap; }
@@ -391,6 +392,7 @@ html[data-theme="dark"] .method-note{color:#aaa89f}
 .textbook-field:only-child { grid-column:1 / -1; }
 .textbook-field label { display:block; margin-bottom:6px; font:12px var(--jp); }
 .textbook-field label[lang="en"] { font:11px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+.textbook-field > .kanji-suggestion-list { position:static; margin-top:6px; }
 .textbook-word-bank { min-width:0; margin:0; padding:0; border:0; }
 .textbook-word-bank ul { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:0; list-style:none; }
 .textbook-word-bank li { padding:5px 10px; border:1px solid var(--line); font:15px var(--jp); }
