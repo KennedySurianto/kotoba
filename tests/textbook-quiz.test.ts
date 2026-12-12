@@ -51,7 +51,7 @@ test("Chapter 07 includes all worksheet groups and checks て-form spelling", ()
     expect(question.answers.some((answer) => /^[\p{Script=Hiragana}ー]+$/u.test(answer)), question.id).toBe(true);
     if (!question.answers.some((answer) => /\p{Script=Han}/u.test(answer))) kanaOnlyQuestions.push(question.id);
     for (const answer of question.answers) {
-      for (const mode of ["hiragana", "kanji"] as const) {
+      for (const mode of ["hiragana", "katakana", "kanji"] as const) {
         expect(gradeTextbookQuestion(question, [convertJapaneseInput(answer, mode)]), `${question.id}: ${answer} (${mode})`).toEqual([true]);
       }
     }

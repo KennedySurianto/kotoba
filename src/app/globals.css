@@ -392,7 +392,7 @@ html[data-theme="dark"] .method-note{color:#aaa89f}
 .textbook-field:only-child { grid-column:1 / -1; }
 .textbook-field label { display:block; margin-bottom:6px; font:12px var(--jp); }
 .textbook-field label[lang="en"] { font:11px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
-.textbook-field > .kanji-suggestion-list { position:static; margin-top:6px; }
+.textbook-field > .kanji-suggestion-list, .answer-form > .kanji-suggestion-list { position:static; margin-top:6px; }
 .textbook-word-bank { min-width:0; margin:0; padding:0; border:0; }
 .textbook-word-bank ul { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:0; list-style:none; }
 .textbook-word-bank li { padding:5px 10px; border:1px solid var(--line); font:15px var(--jp); }

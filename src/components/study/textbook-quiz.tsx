@@ -3,14 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { JapaneseInputModes } from "@/components/study/japanese-input-modes";
 import { KanjiSuggestions, type KanjiSuggestion } from "@/components/study/kanji-suggestions";
 import { QuizDropdown } from "@/components/study/quiz-dropdown";
 import { SmartShuffleOptions } from "@/components/study/smart-shuffle-options";
+import { useJapaneseAnswerInput } from "@/components/study/use-japanese-answer-input";
 import type { TextbookQuestion, TextbookSection } from "@/lib/chapters/textbook-quiz-schema";
 import { normalizeReading } from "@/lib/japanese";
-import { convertJapaneseInput } from "@/lib/japanese/input";
+import { convertJapaneseInput, type JapaneseInputMode } from "@/lib/japanese/input";
 import { loadProgress, recordAnswer } from "@/lib/storage/progress";
 import { smartShuffleItems } from "@/lib/study/smart-shuffle";
 import { buildConjugationKanjiIndex, gradeTextbookQuestion, textbookTargets } from "@/lib/study/textbook-quiz";
@@ -19,10 +20,9 @@ import { playUiSound } from "@/lib/ui-sound";
 
 type Exercise = { section: TextbookSection; question: TextbookQuestion };
 type CheckedAnswer = Record<string, boolean[]>;
-type ConjugationInputMode = "hiragana" | "kanji";
 type ConjugationInput = {
-  mode: ConjugationInputMode;
-  onModeChange: (mode: ConjugationInputMode) => void;
+  mode: JapaneseInputMode;
+  onModeChange: (mode: JapaneseInputMode) => void;
   candidates: ReadonlyMap<string, readonly KanjiSuggestion[]>;
 };
 
@@ -38,7 +38,7 @@ export function TextbookQuiz({ chapterId, subject, title, sections, japaneseCand
   const exercises = useMemo(() => sections.flatMap((section) => section.questions.map((question) => ({ section, question }))), [sections]);
   const candidates = useMemo(() => addTextbookCandidates(exercises, japaneseCandidates), [exercises, japaneseCandidates]);
   const conjugationCandidates = useMemo(() => buildConjugationKanjiIndex(exercises.map(({ question }) => question)), [exercises]);
-  const [conjugationMode, setConjugationMode] = useState<ConjugationInputMode>("hiragana");
+  const [conjugationMode, setConjugationMode] = useState<JapaneseInputMode>("hiragana");
   const [run, setRun] = useState<Exercise[] | null>(() => reviewId ? null : exercises);
   const [smartShuffle, setSmartShuffle] = useState(true);
   const [position, setPosition] = useState(0);
@@ -351,16 +351,22 @@ function AnswerField({ id, type, label, answer, onChange, candidates, correct, e
   conjugation?: ConjugationInput;
 }) {
   const [fieldFocused, setFieldFocused] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(-1);
-  const [pickerDismissed, setPickerDismissed] = useState(false);
   const composing = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const checked = correct !== undefined;
   const kanjiMode = conjugation?.mode === "kanji";
-  const conjugationOptions = kanjiMode && fieldFocused && !checked && !pickerDismissed
-    ? conjugation.candidates.get(normalizeReading(answer)) ?? [] : [];
+  const conjugationCandidates = conjugation?.candidates;
+  const findKanji = useCallback((reading: string) => conjugationCandidates?.get(normalizeReading(reading)) ?? [], [conjugationCandidates]);
+  const findReadings = useCallback((text: string) => {
+    const options = conjugationCandidates?.values();
+    return options ? Array.from(options).flatMap((candidates) => candidates.filter(({ japanese }) => japanese === text).map(({ reading }) => reading)) : [];
+  }, [conjugationCandidates]);
+  const japaneseInput = useJapaneseAnswerInput({
+    input, value: answer, questionId: id, mode: conjugation?.mode ?? "hiragana", enabled: !!conjugation && !checked,
+    onModeChange: (mode) => conjugation?.onModeChange(mode), onChange, findKanji, findReadings,
+  });
   const popupId = `${id}-suggestions`;
-  const popupOpen = conjugationOptions.length > 0;
+  const combobox = kanjiMode || japaneseInput.isOpen;
   const query = type === "kanji" && fieldFocused && !checked ? normalizeReading(answer) : "";
   const suggestions = query && !/\p{Script=Han}/u.test(query) ? candidates
     .filter(({ readings }) => readings.some((reading) => reading.startsWith(query)))
@@ -372,58 +378,10 @@ function AnswerField({ id, type, label, answer, onChange, candidates, correct, e
       onChange(element.value);
       return;
     }
-    if (conjugation) {
-      setActiveIndex(-1);
-      setPickerDismissed(false);
-    }
     const start = convertJapaneseInput(element.value.slice(0, element.selectionStart ?? element.value.length), "hiragana").length;
     const end = convertJapaneseInput(element.value.slice(0, element.selectionEnd ?? element.value.length), "hiragana").length;
     onChange(convertJapaneseInput(element.value, "hiragana"));
     requestAnimationFrame(() => input.current?.setSelectionRange(start, end));
-  }
-
-  function switchMode(mode: ConjugationInputMode) {
-    conjugation?.onModeChange(mode);
-    setActiveIndex(-1);
-    setPickerDismissed(false);
-    input.current?.focus({ preventScroll: true });
-  }
-
-  function chooseKanji(candidate: KanjiSuggestion) {
-    onChange(candidate.japanese);
-    setActiveIndex(-1);
-    input.current?.focus({ preventScroll: true });
-  }
-
-  function handleAnswerKey(event: KeyboardEvent<HTMLInputElement>) {
-    if (composing.current || event.nativeEvent.isComposing) {
-      if (event.key === "Enter") event.preventDefault();
-      return;
-    }
-    if (!conjugation || checked) return;
-    if (event.altKey && !event.ctrlKey && !event.metaKey) {
-      const mode = event.code === "Digit1" || event.key === "1" ? "hiragana"
-        : event.code === "Digit3" || event.key === "3" ? "kanji" : undefined;
-      if (mode) {
-        event.preventDefault();
-        switchMode(mode);
-      }
-      return;
-    }
-    if (!popupOpen) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      setPickerDismissed(true);
-      setActiveIndex(-1);
-    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      const direction = event.key === "ArrowDown" ? 1 : -1;
-      setActiveIndex((index) => index < 0 && direction === -1 ? conjugationOptions.length - 1
-        : (index + direction + conjugationOptions.length) % conjugationOptions.length);
-    } else if (event.key === "Enter" && conjugationOptions[activeIndex]) {
-      event.preventDefault();
-      chooseKanji(conjugationOptions[activeIndex]);
-    }
   }
 
   return (
@@ -435,19 +393,28 @@ function AnswerField({ id, type, label, answer, onChange, candidates, correct, e
       <label htmlFor={id} lang={type === "meaning" || type === "grammar" ? "en" : "ja"}>{label}</label>
       <div className={`answer-input-wrap${checked ? correct ? " input-correct" : " input-wrong" : ""}`}>
         <input id={id} ref={input} value={answer} readOnly={checked} lang={type === "meaning" ? "en" : "ja"}
-          role={kanjiMode ? "combobox" : undefined} aria-autocomplete={kanjiMode ? "list" : undefined}
-          aria-expanded={kanjiMode ? popupOpen : undefined} aria-controls={popupOpen ? popupId : undefined}
-          aria-activedescendant={popupOpen && conjugationOptions[activeIndex] ? `${popupId}-${activeIndex}` : undefined}
+          role={combobox ? "combobox" : undefined} aria-autocomplete={combobox ? "list" : undefined}
+          aria-expanded={combobox ? japaneseInput.isOpen : undefined} aria-controls={japaneseInput.isOpen ? popupId : undefined}
+          aria-activedescendant={japaneseInput.isOpen && japaneseInput.activeIndex >= 0 ? `${popupId}-${japaneseInput.activeIndex}` : undefined}
           spellCheck={false} autoCapitalize="off" autoComplete="off"
           placeholder={kanjiMode ? "Type in kana, romaji, or kanji" : type === "meaning" ? "Type the meaning" : type === "reading" ? "Type the reading" : type === "grammar" ? "Type the answer" : "Type kanji or its reading"}
-          onCompositionStart={() => { composing.current = true; if (conjugation) setPickerDismissed(true); }}
-          onCompositionEnd={(event) => { composing.current = false; update(event.currentTarget); }}
-          onBlur={conjugation ? () => { setPickerDismissed(true); setActiveIndex(-1); } : undefined}
-          onKeyDown={handleAnswerKey}
-          onChange={(event) => update(event.currentTarget)} />
+          onCompositionStart={conjugation ? japaneseInput.onCompositionStart : () => { composing.current = true; }}
+          onCompositionEnd={conjugation ? japaneseInput.onCompositionEnd : (event) => { composing.current = false; update(event.currentTarget); }}
+          onBlur={conjugation ? japaneseInput.onBlur : undefined}
+          onKeyDown={conjugation ? japaneseInput.onKeyDown : (event) => {
+            if (event.key === "Enter" && (composing.current || event.nativeEvent.isComposing)) event.preventDefault();
+          }}
+          onChange={conjugation ? japaneseInput.onChange : (event) => update(event.currentTarget)} />
       </div>
-      {popupOpen && <KanjiSuggestions id={popupId} candidates={conjugationOptions} activeIndex={activeIndex} onSelect={chooseKanji} tabIndex={-1} />}
-      {conjugation && <JapaneseInputModes modes={["hiragana", "kanji"]} value={conjugation.mode} onChange={switchMode} disabled={checked} />}
+      {japaneseInput.isOpen && (
+        <KanjiSuggestions id={popupId} candidates={japaneseInput.candidates} activeIndex={japaneseInput.activeIndex} onSelect={japaneseInput.choose}
+          tabIndex={-1} label={japaneseInput.readingPicker ? "Kana readings" : undefined} showReading={!japaneseInput.readingPicker}
+          emptyMessage={japaneseInput.readingPicker ? "No known reading for this selection." : "No matching kanji for this selection."} />
+      )}
+      {conjugation && (
+        <JapaneseInputModes modes={["hiragana", "katakana", "kanji"]} value={conjugation.mode} disabled={checked}
+          onChange={japaneseInput.switchMode} onPointerDown={japaneseInput.rememberSelection} />
+      )}
       {suggestions.length > 0 && (
         <div className="textbook-candidates" role="group" aria-label="Kanji suggestions">
           {suggestions.map(({ japanese }) => (

@@ -85,7 +85,7 @@
       "id": "te-form-group-1",
       "page": 1,
       "title": "I グループ",
-      "instruction": "Change the verb from ます-form to て-form. Type in hiragana, kanji, or romaji.",
+      "instruction": "Change the verb from ます-form to て-form. Type in hiragana, katakana, kanji, or romaji.",
       "questions": [
         {"id":"te-form-1-01","type":"conjugation","prompt":"{書|か}きます","answers":["書いて","かいて"]},
         {"id":"te-form-1-02","type":"conjugation","prompt":"{聞|き}きます","answers":["聞いて","きいて"]},
@@ -116,7 +116,7 @@
       "id": "te-form-group-2",
       "page": 1,
       "title": "II グループ",
-      "instruction": "Change the verb from ます-form to て-form. Type in hiragana, kanji, or romaji.",
+      "instruction": "Change the verb from ます-form to て-form. Type in hiragana, katakana, kanji, or romaji.",
       "questions": [
         {"id":"te-form-2-01","type":"conjugation","prompt":"{食|た}べます","answers":["食べて","たべて"]},
         {"id":"te-form-2-02","type":"conjugation","prompt":"{寝|ね}ます","answers":["寝て","ねて"]},
@@ -141,7 +141,7 @@
       "id": "te-form-group-3",
       "page": 1,
       "title": "III グループ",
-      "instruction": "Change the verb from ます-form to て-form. Type in hiragana, kanji, or romaji.",
+      "instruction": "Change the verb from ます-form to て-form. Type in hiragana, katakana, kanji, or romaji.",
       "questions": [
         {"id":"te-form-3-01","type":"conjugation","prompt":"します","answers":["して"]},
         {"id":"te-form-3-02","type":"conjugation","prompt":"{勉強|べんきょう}します","answers":["勉強して","べんきょうして"]},
