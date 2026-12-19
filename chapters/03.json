@@ -2,7 +2,7 @@
   "id": "03",
   "title": "Chapter 03",
   "titleJapanese": "時間・予定・毎日の生活",
-  "description": "Opening hours, schedules, and everyday routines.",
+  "description": "Opening hours, schedules, everyday routines, and 20 kanji.",
   "vocabulary": [
     {
       "id": "v001",
@@ -1403,5 +1403,1405 @@
       "category": "03 どんな毎日（まいにち）？"
     }
   ],
-  "kanji": []
+  "kanji": [
+    {
+      "id": "k037",
+      "character": "百",
+      "meanings": [
+        "Hundred",
+        "One hundred",
+        "100"
+      ],
+      "strokeCount": 6,
+      "onyomi": [
+        "ひゃく"
+      ],
+      "kunyomi": [],
+      "notes": "三百, 六百 and 八百 have sound changes. 八百屋 is read やおや as a whole word.",
+      "examples": [
+        {
+          "id": "k037-e001",
+          "japanese": "百",
+          "reading": "ひゃく",
+          "meanings": [
+            "Hundred"
+          ],
+          "acceptedReadings": [
+            "ひゃく"
+          ]
+        },
+        {
+          "id": "k037-e002",
+          "japanese": "三百",
+          "reading": "さんびゃく",
+          "meanings": [
+            "Three hundred"
+          ],
+          "acceptedReadings": [
+            "さんびゃく"
+          ]
+        },
+        {
+          "id": "k037-e003",
+          "japanese": "六百",
+          "reading": "ろっぴゃく",
+          "meanings": [
+            "Six hundred"
+          ],
+          "acceptedReadings": [
+            "ろっぴゃく"
+          ]
+        },
+        {
+          "id": "k037-e004",
+          "japanese": "八百",
+          "reading": "はっぴゃく",
+          "meanings": [
+            "Eight hundred"
+          ],
+          "acceptedReadings": [
+            "はっぴゃく"
+          ]
+        },
+        {
+          "id": "k037-e005",
+          "japanese": "八百屋",
+          "reading": "やおや",
+          "meanings": [
+            "Greengrocer"
+          ],
+          "acceptedReadings": [
+            "やおや"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k038",
+      "character": "千",
+      "meanings": [
+        "Thousand",
+        "One thousand",
+        "1000"
+      ],
+      "strokeCount": 3,
+      "onyomi": [
+        "せん"
+      ],
+      "kunyomi": [
+        "ち"
+      ],
+      "notes": "ち is an uncommon reading. 三千 is read さんぜん.",
+      "examples": [
+        {
+          "id": "k038-e001",
+          "japanese": "千",
+          "reading": "せん",
+          "meanings": [
+            "Thousand"
+          ],
+          "acceptedReadings": [
+            "せん"
+          ]
+        },
+        {
+          "id": "k038-e002",
+          "japanese": "千円",
+          "reading": "せんえん",
+          "meanings": [
+            "One thousand yen"
+          ],
+          "acceptedReadings": [
+            "せんえん"
+          ]
+        },
+        {
+          "id": "k038-e003",
+          "japanese": "三千",
+          "reading": "さんぜん",
+          "meanings": [
+            "Three thousand"
+          ],
+          "acceptedReadings": [
+            "さんぜん"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k039",
+      "character": "万",
+      "meanings": [
+        "Ten thousand",
+        "10000",
+        "Myriad"
+      ],
+      "strokeCount": 3,
+      "onyomi": [
+        "まん"
+      ],
+      "kunyomi": [],
+      "notes": "万 is used in units of ten thousand.",
+      "examples": [
+        {
+          "id": "k039-e001",
+          "japanese": "万",
+          "reading": "まん",
+          "meanings": [
+            "Ten thousand"
+          ],
+          "acceptedReadings": [
+            "まん"
+          ]
+        },
+        {
+          "id": "k039-e002",
+          "japanese": "百万円",
+          "reading": "ひゃくまんえん",
+          "meanings": [
+            "One million yen"
+          ],
+          "acceptedReadings": [
+            "ひゃくまんえん"
+          ]
+        },
+        {
+          "id": "k039-e003",
+          "japanese": "万年筆",
+          "reading": "まんねんひつ",
+          "meanings": [
+            "Fountain pen"
+          ],
+          "acceptedReadings": [
+            "まんねんひつ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k040",
+      "character": "円",
+      "meanings": [
+        "Yen",
+        "Circle",
+        "Round"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "えん"
+      ],
+      "kunyomi": [
+        "まるい"
+      ],
+      "notes": "円い is an uncommon spelling of まるい; 丸い is usual.",
+      "examples": [
+        {
+          "id": "k040-e001",
+          "japanese": "円い",
+          "reading": "まるい",
+          "meanings": [
+            "Round"
+          ],
+          "acceptedReadings": [
+            "まるい"
+          ]
+        },
+        {
+          "id": "k040-e002",
+          "japanese": "円",
+          "reading": "えん",
+          "meanings": [
+            "Yen",
+            "Circle"
+          ],
+          "acceptedReadings": [
+            "えん"
+          ]
+        },
+        {
+          "id": "k040-e003",
+          "japanese": "千円",
+          "reading": "せんえん",
+          "meanings": [
+            "One thousand yen"
+          ],
+          "acceptedReadings": [
+            "せんえん"
+          ]
+        },
+        {
+          "id": "k040-e004",
+          "japanese": "三千円",
+          "reading": "さんぜんえん",
+          "meanings": [
+            "Three thousand yen"
+          ],
+          "acceptedReadings": [
+            "さんぜんえん"
+          ]
+        },
+        {
+          "id": "k040-e005",
+          "japanese": "一万円",
+          "reading": "いちまんえん",
+          "meanings": [
+            "Ten thousand yen"
+          ],
+          "acceptedReadings": [
+            "いちまんえん"
+          ]
+        },
+        {
+          "id": "k040-e006",
+          "japanese": "円高",
+          "reading": "えんだか",
+          "meanings": [
+            "Strong yen"
+          ],
+          "acceptedReadings": [
+            "えんだか"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k041",
+      "character": "日",
+      "meanings": [
+        "Sun",
+        "Day",
+        "Date"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "にち",
+        "じつ"
+      ],
+      "kunyomi": [
+        "ひ",
+        "び",
+        "か"
+      ],
+      "notes": "二日 is read ふつか. 今日, 昨日 and 明日 have special whole-word readings.",
+      "examples": [
+        {
+          "id": "k041-e001",
+          "japanese": "日",
+          "reading": "ひ",
+          "meanings": [
+            "Day",
+            "Sun"
+          ],
+          "acceptedReadings": [
+            "ひ"
+          ]
+        },
+        {
+          "id": "k041-e002",
+          "japanese": "木曜日",
+          "reading": "もくようび",
+          "meanings": [
+            "Thursday"
+          ],
+          "acceptedReadings": [
+            "もくようび"
+          ]
+        },
+        {
+          "id": "k041-e003",
+          "japanese": "二日",
+          "reading": "ふつか",
+          "meanings": [
+            "Two days",
+            "Second day"
+          ],
+          "acceptedReadings": [
+            "ふつか"
+          ]
+        },
+        {
+          "id": "k041-e004",
+          "japanese": "毎日",
+          "reading": "まいにち",
+          "meanings": [
+            "Every day"
+          ],
+          "acceptedReadings": [
+            "まいにち"
+          ]
+        },
+        {
+          "id": "k041-e005",
+          "japanese": "日記",
+          "reading": "にっき",
+          "meanings": [
+            "Diary"
+          ],
+          "acceptedReadings": [
+            "にっき"
+          ]
+        },
+        {
+          "id": "k041-e006",
+          "japanese": "日本",
+          "reading": "にほん",
+          "meanings": [
+            "Japan"
+          ],
+          "acceptedReadings": [
+            "にほん",
+            "にっぽん"
+          ]
+        },
+        {
+          "id": "k041-e007",
+          "japanese": "今日",
+          "reading": "きょう",
+          "meanings": [
+            "Today"
+          ],
+          "acceptedReadings": [
+            "きょう"
+          ]
+        },
+        {
+          "id": "k041-e008",
+          "japanese": "昨日",
+          "reading": "きのう",
+          "meanings": [
+            "Yesterday"
+          ],
+          "acceptedReadings": [
+            "きのう"
+          ]
+        },
+        {
+          "id": "k041-e009",
+          "japanese": "明日",
+          "reading": "あした",
+          "meanings": [
+            "Tomorrow"
+          ],
+          "acceptedReadings": [
+            "あした",
+            "あす"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k042",
+      "character": "月",
+      "meanings": [
+        "Moon",
+        "Month"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "げつ",
+        "がつ"
+      ],
+      "kunyomi": [
+        "つき"
+      ],
+      "notes": "月曜日 uses げつ, while 一月 uses がつ. 一か月 is read いっかげつ.",
+      "examples": [
+        {
+          "id": "k042-e001",
+          "japanese": "月",
+          "reading": "つき",
+          "meanings": [
+            "Moon",
+            "Month"
+          ],
+          "acceptedReadings": [
+            "つき"
+          ]
+        },
+        {
+          "id": "k042-e002",
+          "japanese": "一月",
+          "reading": "いちがつ",
+          "meanings": [
+            "January"
+          ],
+          "acceptedReadings": [
+            "いちがつ"
+          ]
+        },
+        {
+          "id": "k042-e003",
+          "japanese": "月曜日",
+          "reading": "げつようび",
+          "meanings": [
+            "Monday"
+          ],
+          "acceptedReadings": [
+            "げつようび"
+          ]
+        },
+        {
+          "id": "k042-e004",
+          "japanese": "今月",
+          "reading": "こんげつ",
+          "meanings": [
+            "This month"
+          ],
+          "acceptedReadings": [
+            "こんげつ"
+          ]
+        },
+        {
+          "id": "k042-e005",
+          "japanese": "先月",
+          "reading": "せんげつ",
+          "meanings": [
+            "Last month"
+          ],
+          "acceptedReadings": [
+            "せんげつ"
+          ]
+        },
+        {
+          "id": "k042-e006",
+          "japanese": "来月",
+          "reading": "らいげつ",
+          "meanings": [
+            "Next month"
+          ],
+          "acceptedReadings": [
+            "らいげつ"
+          ]
+        },
+        {
+          "id": "k042-e007",
+          "japanese": "再来月",
+          "reading": "さらいげつ",
+          "meanings": [
+            "Two months from now"
+          ],
+          "acceptedReadings": [
+            "さらいげつ"
+          ]
+        },
+        {
+          "id": "k042-e008",
+          "japanese": "一か月",
+          "reading": "いっかげつ",
+          "meanings": [
+            "One month"
+          ],
+          "acceptedReadings": [
+            "いっかげつ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k043",
+      "character": "明",
+      "meanings": [
+        "Bright",
+        "Light",
+        "Clear"
+      ],
+      "strokeCount": 8,
+      "onyomi": [
+        "めい"
+      ],
+      "kunyomi": [
+        "あかるい",
+        "あける"
+      ],
+      "notes": "明日 can be read あした or あす.",
+      "examples": [
+        {
+          "id": "k043-e001",
+          "japanese": "明るい",
+          "reading": "あかるい",
+          "meanings": [
+            "Bright"
+          ],
+          "acceptedReadings": [
+            "あかるい"
+          ]
+        },
+        {
+          "id": "k043-e002",
+          "japanese": "明日",
+          "reading": "あした",
+          "meanings": [
+            "Tomorrow"
+          ],
+          "acceptedReadings": [
+            "あした"
+          ]
+        },
+        {
+          "id": "k043-e003",
+          "japanese": "明日",
+          "reading": "あす",
+          "meanings": [
+            "Tomorrow"
+          ],
+          "acceptedReadings": [
+            "あす"
+          ]
+        },
+        {
+          "id": "k043-e004",
+          "japanese": "説明する",
+          "reading": "せつめいする",
+          "meanings": [
+            "To explain"
+          ],
+          "acceptedReadings": [
+            "せつめいする"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k044",
+      "character": "立",
+      "meanings": [
+        "Stand",
+        "Set up",
+        "Establish"
+      ],
+      "strokeCount": 5,
+      "onyomi": [
+        "りつ"
+      ],
+      "kunyomi": [
+        "たつ",
+        "たてる"
+      ],
+      "notes": "立派 has a small っ in りっぱ.",
+      "examples": [
+        {
+          "id": "k044-e001",
+          "japanese": "立つ",
+          "reading": "たつ",
+          "meanings": [
+            "To stand"
+          ],
+          "acceptedReadings": [
+            "たつ"
+          ]
+        },
+        {
+          "id": "k044-e002",
+          "japanese": "立てる",
+          "reading": "たてる",
+          "meanings": [
+            "To set upright"
+          ],
+          "acceptedReadings": [
+            "たてる"
+          ]
+        },
+        {
+          "id": "k044-e003",
+          "japanese": "国立の",
+          "reading": "こくりつの",
+          "meanings": [
+            "National"
+          ],
+          "acceptedReadings": [
+            "こくりつの"
+          ]
+        },
+        {
+          "id": "k044-e004",
+          "japanese": "独立する",
+          "reading": "どくりつする",
+          "meanings": [
+            "To become independent"
+          ],
+          "acceptedReadings": [
+            "どくりつする"
+          ]
+        },
+        {
+          "id": "k044-e005",
+          "japanese": "立派な",
+          "reading": "りっぱな",
+          "meanings": [
+            "Splendid",
+            "Impressive"
+          ],
+          "acceptedReadings": [
+            "りっぱな"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k045",
+      "character": "音",
+      "meanings": [
+        "Sound",
+        "Noise",
+        "Tone"
+      ],
+      "strokeCount": 9,
+      "onyomi": [
+        "おん",
+        "いん"
+      ],
+      "kunyomi": [
+        "おと",
+        "ね"
+      ],
+      "examples": [
+        {
+          "id": "k045-e001",
+          "japanese": "音",
+          "reading": "おと",
+          "meanings": [
+            "Sound"
+          ],
+          "acceptedReadings": [
+            "おと"
+          ]
+        },
+        {
+          "id": "k045-e002",
+          "japanese": "音楽",
+          "reading": "おんがく",
+          "meanings": [
+            "Music"
+          ],
+          "acceptedReadings": [
+            "おんがく"
+          ]
+        },
+        {
+          "id": "k045-e003",
+          "japanese": "発音",
+          "reading": "はつおん",
+          "meanings": [
+            "Pronunciation"
+          ],
+          "acceptedReadings": [
+            "はつおん"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k046",
+      "character": "暗",
+      "meanings": [
+        "Dark",
+        "Gloomy",
+        "Dim"
+      ],
+      "strokeCount": 13,
+      "onyomi": [
+        "あん"
+      ],
+      "kunyomi": [
+        "くらい"
+      ],
+      "examples": [
+        {
+          "id": "k046-e001",
+          "japanese": "暗い",
+          "reading": "くらい",
+          "meanings": [
+            "Dark"
+          ],
+          "acceptedReadings": [
+            "くらい"
+          ]
+        },
+        {
+          "id": "k046-e002",
+          "japanese": "暗室",
+          "reading": "あんしつ",
+          "meanings": [
+            "Darkroom"
+          ],
+          "acceptedReadings": [
+            "あんしつ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k047",
+      "character": "火",
+      "meanings": [
+        "Fire",
+        "Flame",
+        "Blaze"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "か"
+      ],
+      "kunyomi": [
+        "ひ",
+        "び"
+      ],
+      "notes": "花火 uses び for 火.",
+      "examples": [
+        {
+          "id": "k047-e001",
+          "japanese": "火",
+          "reading": "ひ",
+          "meanings": [
+            "Fire",
+            "Flame"
+          ],
+          "acceptedReadings": [
+            "ひ"
+          ]
+        },
+        {
+          "id": "k047-e002",
+          "japanese": "火曜日",
+          "reading": "かようび",
+          "meanings": [
+            "Tuesday"
+          ],
+          "acceptedReadings": [
+            "かようび"
+          ]
+        },
+        {
+          "id": "k047-e003",
+          "japanese": "花火",
+          "reading": "はなび",
+          "meanings": [
+            "Fireworks"
+          ],
+          "acceptedReadings": [
+            "はなび"
+          ]
+        },
+        {
+          "id": "k047-e004",
+          "japanese": "火事",
+          "reading": "かじ",
+          "meanings": [
+            "Fire"
+          ],
+          "acceptedReadings": [
+            "かじ"
+          ]
+        },
+        {
+          "id": "k047-e005",
+          "japanese": "火山",
+          "reading": "かざん",
+          "meanings": [
+            "Volcano"
+          ],
+          "acceptedReadings": [
+            "かざん"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k048",
+      "character": "水",
+      "meanings": [
+        "Water",
+        "Water (liquid)"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "すい"
+      ],
+      "kunyomi": [
+        "みず"
+      ],
+      "examples": [
+        {
+          "id": "k048-e001",
+          "japanese": "水",
+          "reading": "みず",
+          "meanings": [
+            "Water"
+          ],
+          "acceptedReadings": [
+            "みず"
+          ]
+        },
+        {
+          "id": "k048-e002",
+          "japanese": "水曜日",
+          "reading": "すいようび",
+          "meanings": [
+            "Wednesday"
+          ],
+          "acceptedReadings": [
+            "すいようび"
+          ]
+        },
+        {
+          "id": "k048-e003",
+          "japanese": "水道",
+          "reading": "すいどう",
+          "meanings": [
+            "Water supply"
+          ],
+          "acceptedReadings": [
+            "すいどう"
+          ]
+        },
+        {
+          "id": "k048-e004",
+          "japanese": "水泳",
+          "reading": "すいえい",
+          "meanings": [
+            "Swimming"
+          ],
+          "acceptedReadings": [
+            "すいえい"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k049",
+      "character": "土",
+      "meanings": [
+        "Earth",
+        "Soil",
+        "Ground"
+      ],
+      "strokeCount": 3,
+      "onyomi": [
+        "ど",
+        "と"
+      ],
+      "kunyomi": [
+        "つち"
+      ],
+      "notes": "お土産 has the special whole-word reading おみやげ.",
+      "examples": [
+        {
+          "id": "k049-e001",
+          "japanese": "土",
+          "reading": "つち",
+          "meanings": [
+            "Soil"
+          ],
+          "acceptedReadings": [
+            "つち"
+          ]
+        },
+        {
+          "id": "k049-e002",
+          "japanese": "土曜日",
+          "reading": "どようび",
+          "meanings": [
+            "Saturday"
+          ],
+          "acceptedReadings": [
+            "どようび"
+          ]
+        },
+        {
+          "id": "k049-e003",
+          "japanese": "土地",
+          "reading": "とち",
+          "meanings": [
+            "Land"
+          ],
+          "acceptedReadings": [
+            "とち"
+          ]
+        },
+        {
+          "id": "k049-e004",
+          "japanese": "お土産",
+          "reading": "おみやげ",
+          "meanings": [
+            "Souvenir"
+          ],
+          "acceptedReadings": [
+            "おみやげ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k050",
+      "character": "国",
+      "meanings": [
+        "Country",
+        "Nation",
+        "State"
+      ],
+      "strokeCount": 8,
+      "onyomi": [
+        "こく"
+      ],
+      "kunyomi": [
+        "くに"
+      ],
+      "notes": "国旗 is read こっき.",
+      "examples": [
+        {
+          "id": "k050-e001",
+          "japanese": "国",
+          "reading": "くに",
+          "meanings": [
+            "Country"
+          ],
+          "acceptedReadings": [
+            "くに"
+          ]
+        },
+        {
+          "id": "k050-e002",
+          "japanese": "外国",
+          "reading": "がいこく",
+          "meanings": [
+            "Foreign country"
+          ],
+          "acceptedReadings": [
+            "がいこく"
+          ]
+        },
+        {
+          "id": "k050-e003",
+          "japanese": "外国人",
+          "reading": "がいこくじん",
+          "meanings": [
+            "Foreigner"
+          ],
+          "acceptedReadings": [
+            "がいこくじん"
+          ]
+        },
+        {
+          "id": "k050-e004",
+          "japanese": "国際的な",
+          "reading": "こくさいてきな",
+          "meanings": [
+            "International"
+          ],
+          "acceptedReadings": [
+            "こくさいてきな"
+          ]
+        },
+        {
+          "id": "k050-e005",
+          "japanese": "国旗",
+          "reading": "こっき",
+          "meanings": [
+            "National flag"
+          ],
+          "acceptedReadings": [
+            "こっき"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k051",
+      "character": "全",
+      "meanings": [
+        "All",
+        "Whole",
+        "Entire",
+        "Everything"
+      ],
+      "strokeCount": 6,
+      "onyomi": [
+        "ぜん"
+      ],
+      "kunyomi": [
+        "すべて"
+      ],
+      "notes": "全然 commonly occurs with a negative to mean not at all.",
+      "examples": [
+        {
+          "id": "k051-e001",
+          "japanese": "全部",
+          "reading": "ぜんぶ",
+          "meanings": [
+            "Everything",
+            "All"
+          ],
+          "acceptedReadings": [
+            "ぜんぶ"
+          ]
+        },
+        {
+          "id": "k051-e002",
+          "japanese": "全然",
+          "reading": "ぜんぜん",
+          "meanings": [
+            "Not at all (with a negative)"
+          ],
+          "acceptedReadings": [
+            "ぜんぜん"
+          ]
+        },
+        {
+          "id": "k051-e003",
+          "japanese": "全員",
+          "reading": "ぜんいん",
+          "meanings": [
+            "All members"
+          ],
+          "acceptedReadings": [
+            "ぜんいん"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k052",
+      "character": "金",
+      "meanings": [
+        "Gold",
+        "Money",
+        "Metal"
+      ],
+      "strokeCount": 8,
+      "onyomi": [
+        "きん",
+        "こん"
+      ],
+      "kunyomi": [
+        "かね",
+        "かな"
+      ],
+      "examples": [
+        {
+          "id": "k052-e001",
+          "japanese": "お金",
+          "reading": "おかね",
+          "meanings": [
+            "Money"
+          ],
+          "acceptedReadings": [
+            "おかね"
+          ]
+        },
+        {
+          "id": "k052-e002",
+          "japanese": "お金持ち",
+          "reading": "おかねもち",
+          "meanings": [
+            "Rich person"
+          ],
+          "acceptedReadings": [
+            "おかねもち"
+          ]
+        },
+        {
+          "id": "k052-e003",
+          "japanese": "金",
+          "reading": "きん",
+          "meanings": [
+            "Gold"
+          ],
+          "acceptedReadings": [
+            "きん"
+          ]
+        },
+        {
+          "id": "k052-e004",
+          "japanese": "金曜日",
+          "reading": "きんようび",
+          "meanings": [
+            "Friday"
+          ],
+          "acceptedReadings": [
+            "きんようび"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k053",
+      "character": "工",
+      "meanings": [
+        "Craft",
+        "Construction",
+        "Work",
+        "Engineering"
+      ],
+      "strokeCount": 3,
+      "onyomi": [
+        "こう",
+        "く"
+      ],
+      "kunyomi": [],
+      "examples": [
+        {
+          "id": "k053-e001",
+          "japanese": "大工",
+          "reading": "だいく",
+          "meanings": [
+            "Carpenter"
+          ],
+          "acceptedReadings": [
+            "だいく"
+          ]
+        },
+        {
+          "id": "k053-e002",
+          "japanese": "工場",
+          "reading": "こうじょう",
+          "meanings": [
+            "Factory"
+          ],
+          "acceptedReadings": [
+            "こうじょう"
+          ]
+        },
+        {
+          "id": "k053-e003",
+          "japanese": "工業",
+          "reading": "こうぎょう",
+          "meanings": [
+            "Industry"
+          ],
+          "acceptedReadings": [
+            "こうぎょう"
+          ]
+        },
+        {
+          "id": "k053-e004",
+          "japanese": "工学",
+          "reading": "こうがく",
+          "meanings": [
+            "Engineering"
+          ],
+          "acceptedReadings": [
+            "こうがく"
+          ]
+        },
+        {
+          "id": "k053-e005",
+          "japanese": "人工の",
+          "reading": "じんこうの",
+          "meanings": [
+            "Artificial"
+          ],
+          "acceptedReadings": [
+            "じんこうの"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k054",
+      "character": "左",
+      "meanings": [
+        "Left",
+        "Left side"
+      ],
+      "strokeCount": 5,
+      "onyomi": [
+        "さ"
+      ],
+      "kunyomi": [
+        "ひだり"
+      ],
+      "examples": [
+        {
+          "id": "k054-e001",
+          "japanese": "左",
+          "reading": "ひだり",
+          "meanings": [
+            "Left"
+          ],
+          "acceptedReadings": [
+            "ひだり"
+          ]
+        },
+        {
+          "id": "k054-e002",
+          "japanese": "左手",
+          "reading": "ひだりて",
+          "meanings": [
+            "Left hand"
+          ],
+          "acceptedReadings": [
+            "ひだりて"
+          ]
+        },
+        {
+          "id": "k054-e003",
+          "japanese": "左側",
+          "reading": "ひだりがわ",
+          "meanings": [
+            "Left side"
+          ],
+          "acceptedReadings": [
+            "ひだりがわ"
+          ]
+        },
+        {
+          "id": "k054-e004",
+          "japanese": "左きき",
+          "reading": "ひだりきき",
+          "meanings": [
+            "Left-handed"
+          ],
+          "acceptedReadings": [
+            "ひだりきき"
+          ]
+        },
+        {
+          "id": "k054-e005",
+          "japanese": "左折する",
+          "reading": "させつする",
+          "meanings": [
+            "To turn left"
+          ],
+          "acceptedReadings": [
+            "させつする"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k055",
+      "character": "右",
+      "meanings": [
+        "Right",
+        "Right side"
+      ],
+      "strokeCount": 5,
+      "onyomi": [
+        "う",
+        "ゆう"
+      ],
+      "kunyomi": [
+        "みぎ"
+      ],
+      "notes": "左右 is read さゆう.",
+      "examples": [
+        {
+          "id": "k055-e001",
+          "japanese": "右",
+          "reading": "みぎ",
+          "meanings": [
+            "Right"
+          ],
+          "acceptedReadings": [
+            "みぎ"
+          ]
+        },
+        {
+          "id": "k055-e002",
+          "japanese": "右手",
+          "reading": "みぎて",
+          "meanings": [
+            "Right hand"
+          ],
+          "acceptedReadings": [
+            "みぎて"
+          ]
+        },
+        {
+          "id": "k055-e003",
+          "japanese": "右側",
+          "reading": "みぎがわ",
+          "meanings": [
+            "Right side"
+          ],
+          "acceptedReadings": [
+            "みぎがわ"
+          ]
+        },
+        {
+          "id": "k055-e004",
+          "japanese": "右折する",
+          "reading": "うせつする",
+          "meanings": [
+            "To turn right"
+          ],
+          "acceptedReadings": [
+            "うせつする"
+          ]
+        },
+        {
+          "id": "k055-e005",
+          "japanese": "左右",
+          "reading": "さゆう",
+          "meanings": [
+            "Left and right"
+          ],
+          "acceptedReadings": [
+            "さゆう"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k056",
+      "character": "友",
+      "meanings": [
+        "Friend",
+        "Companion"
+      ],
+      "strokeCount": 4,
+      "onyomi": [
+        "ゆう"
+      ],
+      "kunyomi": [
+        "とも"
+      ],
+      "examples": [
+        {
+          "id": "k056-e001",
+          "japanese": "友達",
+          "reading": "ともだち",
+          "meanings": [
+            "Friend"
+          ],
+          "acceptedReadings": [
+            "ともだち"
+          ]
+        },
+        {
+          "id": "k056-e002",
+          "japanese": "友人",
+          "reading": "ゆうじん",
+          "meanings": [
+            "Friend"
+          ],
+          "acceptedReadings": [
+            "ゆうじん"
+          ]
+        },
+        {
+          "id": "k056-e003",
+          "japanese": "親友",
+          "reading": "しんゆう",
+          "meanings": [
+            "Close friend"
+          ],
+          "acceptedReadings": [
+            "しんゆう"
+          ]
+        },
+        {
+          "id": "k056-e004",
+          "japanese": "友情",
+          "reading": "ゆうじょう",
+          "meanings": [
+            "Friendship"
+          ],
+          "acceptedReadings": [
+            "ゆうじょう"
+          ]
+        }
+      ]
+    }
+  ]
 }
