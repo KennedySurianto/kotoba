@@ -463,3 +463,8 @@ html[data-theme="dark"] .method-note{color:#aaa89f}
 
 .study-shell .quiz-answer-area, .study-shell .numbers-answer-area { width: 100%; max-width: none; }
 .study-shell .answer-form, .study-shell .answer-input-wrap, .study-shell .check-button { width: 100%; }
+
+.results-review > div > .word-japanese { font-size: clamp(28px, 4vw, 38px); line-height: 1.5; }
+.results-review .word-japanese rt { font: 400 clamp(16px, 2vw, 22px)/1.4 var(--jp); }
+
+.results-review > div .word-japanese span { font: inherit; color: inherit; text-align: inherit; }
