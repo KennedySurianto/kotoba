@@ -448,3 +448,18 @@ html[data-theme="dark"] .method-note{color:#aaa89f}
 @media (max-width:640px) {
   .textbook-fields { grid-template-columns:minmax(0,1fr); }
 }
+
+.quiz-answer-area .quiz-feedback > div > span, .numbers-practice .quiz-feedback > div > span, .textbook-form .quiz-feedback > div > span, .results-review .correct-answer-text, .results-review > div > span { font-size: clamp(20px, 3vw, 28px); line-height: 1.5; overflow-wrap: anywhere; }
+.quiz-feedback > div > span { display: block; font-size: clamp(20px, 3vw, 28px); line-height: 1.5; overflow-wrap: anywhere; }
+.study-prompt .prompt-japanese rt { font: 400 clamp(16px, 3vw, 28px)/1.4 var(--jp); }
+.results-review > div > strong { font-size: clamp(20px, 3vw, 28px); line-height: 1.5; }
+
+/* Larger quiz answer inputs */
+.study-shell .answer-input-wrap { min-height: 76px; height: 76px; }
+.study-shell .answer-input-wrap input { font-size: clamp(24px, 3vw, 32px); }
+
+.study-shell .answer-input-wrap input { display: block; min-height: 0; padding-block: 0; line-height: normal; }
+.study-shell .answer-input-wrap input::placeholder { font: 400 clamp(18px, 2vw, 24px)/normal var(--sans); }
+
+.study-shell .quiz-answer-area, .study-shell .numbers-answer-area { width: 100%; max-width: none; }
+.study-shell .answer-form, .study-shell .answer-input-wrap, .study-shell .check-button { width: 100%; }

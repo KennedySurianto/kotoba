@@ -21,6 +21,15 @@ import { playUiSound } from "@/lib/ui-sound";
 
 type Exercise = { section: TextbookSection; question: TextbookQuestion };
 type CheckedAnswer = Record<string, boolean[]>;
+function correctAnswerText(question: TextbookQuestion) {
+  if (question.type === "choice") return question.choices[question.correctIndex];
+  if (question.type === "grammar") return question.blanks.map((blank) => blank.answers.join(" / ")).join(" · ");
+  if (question.type === "conjugation") return question.answers.join(" / ");
+  if (question.type === "word-bank") return question.answers.join(" · ");
+  return question.answers.map((answers, index) => question.type === "kanji"
+    ? `${answers.join(" / ")} (${question.readings[index].join(" / ")})`
+    : answers.join(" / ")).join(" · ");
+}
 type ConjugationInput = {
   mode: JapaneseInputMode;
   onModeChange: (mode: JapaneseInputMode) => void;
@@ -117,6 +126,8 @@ export function TextbookQuiz({ chapterId, subject, title, sections, japaneseCand
               return <li key={section.id}><span>{section.title}</span><strong>{correct} / {attempts.length}</strong></li>;
             })}
           </ul>
+          {missed.length > 0 && <section className="results-review"><h2>Answers to review</h2>{missed.map(({ question }) =>
+            <div key={question.id}><strong className="correct-answer-text">{correctAnswerText(question)}</strong></div>)}</section>}
           <div className="results-actions">
             {missed.length > 0 && <button type="button" className="button button-dark" onClick={() => start(missed)}>Retry missed questions <ArrowRight size={15} /></button>}
             <button type="button" className="button button-outline" onClick={() => reviewId ? setRun(null) : start(exercises)}>Start again <RotateCcw size={14} /></button>
@@ -314,7 +325,7 @@ function QuestionCard({ entry, candidates, conjugation, verdict, onCheck, onNext
         )}
         {verdict ? (
           <div className={`quiz-feedback ${correct ? "feedback-correct" : "feedback-wrong"}`}>
-            <strong role="status">{correct ? "Correct." : "Review the highlighted answers."}</strong>
+            <div><strong role="status">{correct ? "Correct." : "Review the highlighted answers."}</strong><span>{correctAnswerText(question)}</span></div>
             <button type="button" ref={nextButton} onClick={onNext}>{last ? "See results" : "Continue"} <ArrowRight size={15} /></button>
           </div>
         ) : (
