@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, CirclePlay, Download, Upload, X } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { toHiragana } from "wanakana";
 import type { Chapter } from "@/lib/chapters/schema";
 import { exportProgress, importProgress, loadProgress, type ProgressStore } from "@/lib/storage/progress";
 import { getQuizSessions, removeQuizSession, type SavedQuizSession } from "@/lib/storage/quiz-sessions";
@@ -32,13 +33,16 @@ export function HomeExperience({ chapters }: { chapters: Chapter[] }) {
   const backupInput = useRef<HTMLInputElement>(null);
   const [backupMessage, setBackupMessage] = useState("");
   const heroFigures = useMemo(() => {
-    const figures = new Map<string, string>();
+    const figures = new Map<string, { character: string; meaning: string; reading: string }>();
     chapters.forEach((chapter) => chapter.kanji.forEach((kanji) => {
-      if (!figures.has(kanji.character)) figures.set(kanji.character, kanji.meanings[0] ?? "Japanese character");
+      if (!figures.has(kanji.character)) {
+        const reading = kanji.kunyomi[0] || kanji.onyomi[0] || "";
+        figures.set(kanji.character, { character: kanji.character, meaning: kanji.meanings[0] ?? "Japanese character", reading: toHiragana(reading) });
+      }
     }));
-    return Array.from(figures, ([character, meaning]) => ({ character, meaning }));
+    return Array.from(figures.values());
   }, [chapters]);
-  const [heroFigure, setHeroFigure] = useState<{ character: string; meaning: string } | null>(null);
+  const [heroFigure, setHeroFigure] = useState<{ character: string; meaning: string; reading: string } | null>(null);
   useEffect(() => {
     const refreshLocalState = () => { setProgress(loadProgress()); setOngoingQuizzes(getQuizSessions()); setOngoingNumbersPractice(getNumbersPracticeSession()); setLastStudyActivity(getLastStudyActivity()); };
     const timer = window.setTimeout(refreshLocalState, 0);
@@ -124,9 +128,9 @@ export function HomeExperience({ chapters }: { chapters: Chapter[] }) {
         <p className="hero-intro">A thoughtful space to build a lasting relationship with Japanese — one chapter, one word, one small moment at a time.</p>
         <div className="hero-actions"><Link className="button button-dark" href="#chapters">Explore the chapters <ArrowRight size={16} /></Link><span className="hero-note">A personal study practice<br />made for your own pace.</span></div>
       </div>
-      <div className="hero-art" role={heroFigure ? "img" : undefined} aria-label={heroFigure ? `Decorative Japanese character ${heroFigure.character}, meaning ${heroFigure.meaning}` : undefined}>
+      <div className="hero-art" role={heroFigure ? "img" : undefined} aria-label={heroFigure ? `Japanese character ${heroFigure.character}, reading ${heroFigure.reading}, meaning ${heroFigure.meaning}` : undefined}>
         <span className="hero-art-orbit orbit-a" /><span className="hero-art-orbit orbit-b" />
-        {heroFigure && <><div className="hero-kanji">{heroFigure.character}</div><span className="hero-art-caption">{heroFigure.character} — {heroFigure.meaning.toLowerCase()}<br />one mark from your study path</span></>}
+        {heroFigure && <><div className="hero-kanji">{heroFigure.character}</div><span className="hero-art-caption">{heroFigure.character} — <span lang="ja">{heroFigure.reading}</span><br />{heroFigure.meaning.toLowerCase()}</span></>}
         <span className="hero-art-index">FIG. 01<br />THE FIRST MARK</span>
       </div>
       <div className="hero-bottom"><span>LESS, LEARNED DEEPLY</span><a href="#chapters">Scroll to begin <ArrowDown size={13} /></a><span>START WHERE YOU ARE</span></div>

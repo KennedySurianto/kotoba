@@ -9,6 +9,7 @@ import { KanjiSuggestions, type KanjiSuggestion } from "@/components/study/kanji
 import { QuizDropdown } from "@/components/study/quiz-dropdown";
 import { SmartShuffleOptions } from "@/components/study/smart-shuffle-options";
 import { useJapaneseAnswerInput } from "@/components/study/use-japanese-answer-input";
+import { useQuizHomeExitGuard } from "@/components/study/use-quiz-home-exit-guard";
 import type { TextbookQuestion, TextbookSection } from "@/lib/chapters/textbook-quiz-schema";
 import { normalizeReading } from "@/lib/japanese";
 import { convertJapaneseInput, type JapaneseInputMode } from "@/lib/japanese/input";
@@ -43,6 +44,11 @@ export function TextbookQuiz({ chapterId, subject, title, sections, japaneseCand
   const [smartShuffle, setSmartShuffle] = useState(true);
   const [position, setPosition] = useState(0);
   const [results, setResults] = useState<CheckedAnswer>({});
+  useQuizHomeExitGuard(() => {
+    const hasMistakes = Boolean(run) && Object.values(results).some((verdict) => !verdict.every(Boolean));
+    const ongoing = Boolean(run?.[position]);
+    return (!ongoing && !hasMistakes) || window.confirm("Do you really want to quit this quiz?");
+  });
   const entry = run?.[position];
 
   function reviewKey({ question }: Exercise) {

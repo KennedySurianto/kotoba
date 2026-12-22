@@ -1934,17 +1934,7 @@
             "Tomorrow"
           ],
           "acceptedReadings": [
-            "あした"
-          ]
-        },
-        {
-          "id": "k043-e003",
-          "japanese": "明日",
-          "reading": "あす",
-          "meanings": [
-            "Tomorrow"
-          ],
-          "acceptedReadings": [
+            "あした",
             "あす"
           ]
         },

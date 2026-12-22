@@ -8,6 +8,7 @@ import { JapaneseInputModes } from "@/components/study/japanese-input-modes";
 import { KanjiSuggestions } from "@/components/study/kanji-suggestions";
 import { SmartShuffleOptions } from "@/components/study/smart-shuffle-options";
 import { useJapaneseAnswerInput } from "@/components/study/use-japanese-answer-input";
+import { useQuizHomeExitGuard } from "@/components/study/use-quiz-home-exit-guard";
 import { convertJapaneseInput, knownJapaneseReadings, type JapaneseInputMode } from "@/lib/japanese/input";
 import { matchesKanjiAnswer, matchesMeaning, matchesReading, normalizeReading, romaji } from "@/lib/japanese";
 import { playUiSound } from "@/lib/ui-sound";
@@ -180,6 +181,7 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
   const [quizSessionStatus, setQuizSessionStatus] = useState<"checking" | "prompt" | "setup" | "ready">(mode === "quiz" ? "checking" : "ready");
   const [pendingQuizSession, setPendingQuizSession] = useState<SavedQuizSession | null>(null);
   const [showQuitPrompt, setShowQuitPrompt] = useState(false);
+  const [quitDestination, setQuitDestination] = useState<string | null>(null);
   const [quizBaseItems, setQuizBaseItems] = useState<StudyItem[] | null>(null);
   const [progress, setProgress] = useState<ProgressStore>({ cards: {}, quizStats: { completedRuns: 0, correctAnswers: 0, completedRunIds: [] }, updatedAt: "" });
   const [quizRunId, setQuizRunId] = useState<string | null>(null);
@@ -204,6 +206,20 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
   const activeDirection = flashDirection === "mixed" ? ((index % 2 === 0) ? "primary" : (subject === "vocabulary" ? "reverse" : "meaning")) : flashDirection;
   const focusMode = mode !== "learn";
   const subjectPath = `/chapter/${chapterId}/${subject}`;
+  const hasQuizMistakes = quizSessionStatus === "prompt"
+    ? Boolean(pendingQuizSession?.results?.mistakeKeys?.length)
+    : results.mistakes.length > 0;
+  const needsQuitConfirmation = !finished || hasQuizMistakes;
+  useQuizHomeExitGuard(() => {
+    if (mode !== "quiz") return true;
+    if (!needsQuitConfirmation) {
+      removeQuizSession(canonicalQuizHref(`${window.location.pathname}${window.location.search}`));
+      return true;
+    }
+    setQuitDestination("/");
+    setShowQuitPrompt(true);
+    return false;
+  });
   const findKanji = useCallback((query: string) => {
     if (!query) return [];
     const matches = japaneseCandidates.flatMap((candidate) => candidate.readings
@@ -307,7 +323,17 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.isComposing) return;
-      if (event.key === "Escape") { if (mode === "quiz") setShowQuitPrompt(true); else router.push(subjectPath); return; }
+      if (event.key === "Escape") {
+        if (mode === "quiz" && needsQuitConfirmation) {
+          setQuitDestination(null);
+          setShowQuitPrompt(true);
+        }
+        else {
+          if (mode === "quiz") removeQuizSession(canonicalQuizHref(`${window.location.pathname}${window.location.search}`));
+          router.push(mode === "quiz" ? `/chapter/${chapterId}` : subjectPath);
+        }
+        return;
+      }
       if ((event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) && !(mode === "quiz" && checked !== null && event.key === "Enter")) return;
       if (mode === "flashcards") {
         if (event.code === "Space") { event.preventDefault(); setRevealed((value) => !value); }
@@ -318,7 +344,7 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mode, next, subjectPath, checked, router]);
+  }, [mode, next, subjectPath, checked, router, needsQuitConfirmation, chapterId]);
 
   const emptyResults = () => ({ correct: 0, incorrect: 0, skipped: 0, mistakes: [] as StudyItem[], difficult: [] as StudyItem[] });
   const shuffle = () => { setItems((value) => [...value].sort(() => Math.random() - 0.5)); setIndex(0); setFinished(false); setResults(emptyResults()); setRevealed(false); setChecked(null); setAnswer(""); setAnswerReadingOverride(null); setMeaningAnswer(""); setFormalAnswer(false); setBeforeNounAnswer(false); setDistanceAnswer(""); };
@@ -438,12 +464,17 @@ export function StudySession({ chapterId, chapterTitle, subject, mode, initialIt
   };
   const confirmQuizExit = (event: ReactMouseEvent<HTMLAnchorElement>) => {
     if (mode !== "quiz") return;
+    if (!needsQuitConfirmation) {
+      removeQuizSession(canonicalQuizHref(`${window.location.pathname}${window.location.search}`));
+      return;
+    }
     event.preventDefault();
+    setQuitDestination(null);
     setShowQuitPrompt(true);
   };
   const quitQuiz = () => {
     removeQuizSession(canonicalQuizHref(`${window.location.pathname}${window.location.search}`));
-    router.push(`/chapter/${chapterId}`);
+    router.push(quitDestination ?? `/chapter/${chapterId}`);
   };
   const startQuiz = () => {
     if (!items.length) return;

@@ -9,6 +9,7 @@ import { generateNumbersPracticeQuestions, getNumbersPracticeQuestionCount, numb
 import { getNumbersPracticeSession, removeNumbersPracticeSession, saveNumbersPracticeSession, type SavedNumbersPractice, type NumbersPracticeOrder } from "@/lib/storage/numbers-practice";
 import { recordCompletedQuiz, recordCorrectQuizAnswer } from "@/lib/storage/progress";
 import { playUiSound } from "@/lib/ui-sound";
+import { useQuizHomeExitGuard } from "@/components/study/use-quiz-home-exit-guard";
 
 type View = "loading" | "setup" | "resume" | "quiz" | "quit" | "results";
 
@@ -55,6 +56,12 @@ export function NumbersPractice() {
   const [correct, setCorrect] = useState(0);
   const [incorrect, setIncorrect] = useState(0);
   const [skipped, setSkipped] = useState(0);
+  useQuizHomeExitGuard(() => {
+    const needsConfirmation = view === "quiz" || view === "quit" || view === "resume" || (view === "results" && incorrect > 0);
+    if (needsConfirmation && !window.confirm("Do you really want to quit this practice session?")) return false;
+    if (view === "quiz" || view === "quit" || view === "resume") removeNumbersPracticeSession();
+    return true;
+  });
   const [isComposing, setIsComposing] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const question = questions[index];
